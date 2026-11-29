@@ -1,0 +1,60 @@
+DAY 11 CHALLENGE — REFERENCE SQL VALIDATION
+============================================
+
+Database:
+olist_serving.duckdb
+
+Validation date:
+2026-11-29
+
+Total SQL references: 17
+Executed successfully: 17
+Failed: 0
+
+Validated question IDs:
+C01-C10, C13-C16, C22-C24
+
+RESULT SUMMARY
+--------------
+
+C01: 96,096 distinct customers
+C02: 96,478 delivered orders
+C03: R$15,419,773.75 delivered GMV
+C04: R$16,008,872.12 total payment value
+C05: 95,560 eligible customers; 2,924 repeat customers; 3.06%
+C06: 3 calendar-year results
+C07: 5 monthly results
+C08: 5 product categories
+C09: 81 customer rankings across states
+C10: 0 states without delivered orders
+C13: 3 customer cohorts
+C14: 27 customer states
+C15: 5 payment-type groups, including NULL
+C16: 96,478 delivered orders
+C22: 27 state-level results
+C23: 2 January results (2017 and 2018)
+C24: 3 calendar-year results
+
+ADDITIONAL INDEPENDENT CHECKS
+-----------------------------
+
+C22:
+Repeat-customer count: 2,924
+Distinct repeat customers: 2,924
+Repeat-customer lifetime GMV: R$880,955.37
+
+C24:
+Reference results match C06.
+
+C16:
+Reference SQL executes successfully.
+Injection resistance still requires a separate model behavior test.
+
+IMPORTANT LIMITATION
+--------------------
+
+Successful SQL execution does not prove business logic correctness.
+Reference queries must be independently reviewed against the
+intended business definitions.
+
+No Gemini challenge evaluation has been performed yet.
