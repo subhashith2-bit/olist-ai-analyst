@@ -22,10 +22,9 @@ QUESTIONS = ROOT / "eval" / "day11_challenge" / "questions.csv"
 
 REFERENCES = ROOT / "eval" / "day11_challenge" / "expected_results.json"
 
-BASELINE = ROOT / "eval" / "day11_challenge" / "baseline_v2_results.csv"
+BASELINE = ROOT / "eval" / "day11_challenge" / "holdout_v2_results.csv"
 
-OUTPUT = ROOT / "eval" / "day11_challenge" / "semantic_assessment_v2.csv"
-
+OUTPUT = ROOT / "eval" / "day11_challenge" / "holdout_semantic_assessment_v2.csv"
 # ==================================================
 # NORMALIZATION
 # ==================================================
