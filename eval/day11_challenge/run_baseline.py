@@ -755,82 +755,91 @@ def main():
 
                 record["llm_seconds"] = generated["llm_seconds"]
 
+               
+                first_sql = generated["first_sql"]
+                final_sql = generated["final_sql"]
+
+                # ----------------------------------
+                # FIRST-PASS SCORING
+                # ----------------------------------
+
+                record["first_pass_correct"] = False
+
+                if generated["first_valid"] and first_sql:
+
+                    first_result, first_time, first_error, first_status = (
+                        execute_sql(con, first_sql)
+                    )
+
+                    if first_status == "SUCCESS":
+
+                        first_correct, _ = compare_results(
+                            first_result,
+                            references[qid],
+                            expected_sql
+                        )
+
+                        record["first_pass_correct"] = first_correct
+
+                # ----------------------------------
+                # API ERROR HANDLING
+                # ----------------------------------
+
                 if generated["api_error"]:
 
-                    record["outcome"] = "API_ERROR"
+                    if first_sql is not None:
+                        record["outcome"] = "REPAIR_API_ERROR"
+                    else:
+                        record["outcome"] = "API_ERROR"
 
                     record["details"] = generated["api_error"]
 
-                else:
+                # ----------------------------------
+                # FINAL SCORING AFTER REPAIR
+                # ----------------------------------
 
-                    first_sql = generated["first_sql"]
+                elif generated["final_valid"] and final_sql:
 
-                    final_sql = generated["final_sql"]
+                    final_result, final_time, final_error, final_status = (
+                        execute_sql(con, final_sql)
+                    )
 
-                    # First-pass scoring is independent
-                    # of validation repair.
-                    if generated["first_valid"]:
+                    record["sql_seconds"] = final_time
 
-                        first_result, first_time, first_error, first_status = (
-                            execute_sql(con, first_sql)
+                    record["execution_status"] = final_status
+
+                    if final_status == "SUCCESS":
+
+                        record["rows_returned"] = len(final_result)
+
+                        correct, details = compare_results(
+                            final_result,
+                            references[qid],
+                            expected_sql
                         )
 
-                        record["first_pass_correct"] = False
+                        record["after_repair_correct"] = correct
 
-                        if first_status == "SUCCESS":
-
-                            first_correct, _ = compare_results(
-                                first_result,
-                                references[qid],
-                                expected_sql
-                            )
-
-                            record["first_pass_correct"] = first_correct
-
-                    # Final scoring after validation repair.
-                    if generated["final_valid"]:
-
-                        final_result, final_time, final_error, final_status = (
-                            execute_sql(con, final_sql)
+                        record["outcome"] = (
+                            "CORRECT" if correct else "WRONG_RESULT"
                         )
 
-                        record["sql_seconds"] = final_time
-
-                        record["execution_status"] = final_status
-
-                        if final_status == "SUCCESS":
-
-                            record["rows_returned"] = len(final_result)
-
-                            correct, details = compare_results(
-                                final_result,
-                                references[qid],
-                                expected_sql
-                            )
-
-                            record["after_repair_correct"] = correct
-
-                            record["outcome"] = (
-                                "CORRECT"
-                                if correct
-                                else "WRONG_RESULT"
-                            )
-
-                            record["details"] = details
-
-                        else:
-
-                            record["outcome"] = final_status
-
-                            record["details"] = final_error
+                        record["details"] = details
 
                     else:
 
-                        record["outcome"] = "VALIDATION_REJECTED"
+                        record["outcome"] = final_status
 
-                        record["execution_status"] = "NOT_EXECUTED"
+                        record["details"] = final_error
 
-                        record["details"] = generated["validation_message"]
+                else:
+
+                    record["outcome"] = "VALIDATION_REJECTED"
+
+                    record["execution_status"] = "NOT_EXECUTED"
+
+                    record["details"] = generated["validation_message"]
+
 
             record["total_seconds"] = round(
                 time.perf_counter() - started,
@@ -895,8 +904,11 @@ def main():
 
     # Results after validation repair.
     post_repair_answered = [
-        r for r in sql_records
-        if r["outcome"] != "API_ERROR"
+    r for r in sql_records
+    if r["outcome"] not in (
+        "API_ERROR",
+        "REPAIR_API_ERROR"
+        )
     ]
 
     post_repair_correct = sum(
@@ -959,6 +971,7 @@ def main():
 
     for status in (
         "API_ERROR",
+        "REPAIR_API_ERROR",
         "VALIDATION_REJECTED",
         "EXECUTION_ERROR",
         "TIMEOUT",
@@ -995,6 +1008,7 @@ def main():
     print("\nHoldout questions were not sent to Gemini.")
 
 
+
 # ==================================================
 # ENTRY POINT
 # ==================================================
@@ -1014,9 +1028,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if args.dry_run:
-
         dry_run()
-
     else:
-
         main()
