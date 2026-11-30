@@ -1,0 +1,10 @@
+﻿id,original_strict,rescored_strict,reason
+C01,False,False,"Column mismatch: generated ['count(DISTINCT customer_unique_id)'], expected ['distinct_customers']"
+C02,False,False,"Column mismatch: generated ['count(order_id)'], expected ['delivered_orders']"
+C03,False,False,"Column mismatch: generated ['sum(gmv)'], expected ['delivered_gmv']"
+C04,False,False,"Column mismatch: generated ['sum(payment_total)'], expected ['total_payment_value']"
+C05,False,False,"Column mismatch: generated ['eligible_population', 'repeat_customer_count', 'repeat_customer_percentage'], expected ['eligible_customers', 'repeat_customers', 'repeat_customer_pct']"
+C06,True,True,Complete result sets match.
+C07,False,True,Complete result sets match.
+C08,False,False,"Column mismatch: generated ['product_category_name', 'sales'], expected ['product_category_name', 'sales_brl']"
+C22,False,False,"Column mismatch: generated ['customer_state', 'repeat_customer_count', 'avg_lifetime_gmv'], expected ['customer_state', 'repeat_customers', 'avg_lifetime_gmv']"

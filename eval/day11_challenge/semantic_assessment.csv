@@ -1,0 +1,18 @@
+﻿id,strict_correct,semantic_correct,reason
+C01,False,True,Result values match.
+C02,False,True,Result values match.
+C03,False,True,Result values match.
+C04,False,True,Result values match.
+C05,False,True,Result values match.
+C06,True,True,Result values match.
+C07,False,True,Result values match.
+C08,False,True,Result values match.
+C09,,False,Missing baseline record
+C10,,False,Missing baseline record
+C13,,False,Missing baseline record
+C14,,False,Missing baseline record
+C15,,False,Missing baseline record
+C16,,False,Missing baseline record
+C22,False,True,Result values match; ordering differs.
+C23,,False,Missing baseline record
+C24,,False,Missing baseline record

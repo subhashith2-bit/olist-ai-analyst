@@ -1,0 +1,104 @@
+﻿id,category,question,prompt_version,schema_hash,models,first_pass_sql,final_sql,first_pass_valid,final_valid,first_pass_correct,after_repair_correct,validation_repairs,execution_status,rows_returned,llm_seconds,sql_seconds,outcome,details,raw_manual_response,total_seconds
+C01,customer_identity,"How many distinct people placed orders? Count people, not order-level customer IDs.",v1,50145341a9d96c2bad8b02d46569f45430a7155d85a09c3e2c533f6e0d3f7c2f,['gemini-2.5-flash'],SELECT COUNT(DISTINCT customer_unique_id) FROM customer_metrics,SELECT COUNT(DISTINCT customer_unique_id) FROM customer_metrics,True,True,False,False,0,SUCCESS,1.0,1.823684300063178,0.013648099964484572,WRONG_RESULT,"Column mismatch: generated ['count(DISTINCT customer_unique_id)'], expected ['distinct_customers']",,1.905
+C02,order_status,How many orders were delivered?,v1,50145341a9d96c2bad8b02d46569f45430a7155d85a09c3e2c533f6e0d3f7c2f,['gemini-2.5-flash'],"SELECT
+  COUNT(order_id)
+FROM fact_orders
+WHERE
+  is_delivered = TRUE","SELECT
+  COUNT(order_id)
+FROM fact_orders
+WHERE
+  is_delivered = TRUE",True,True,False,False,0,SUCCESS,1.0,1.3876095002051443,0.0016886000521481037,WRONG_RESULT,"Column mismatch: generated ['count(order_id)'], expected ['delivered_orders']",,1.405
+C03,gmv_vs_payments,"What was delivered GMV across all delivered orders, including freight?",v1,50145341a9d96c2bad8b02d46569f45430a7155d85a09c3e2c533f6e0d3f7c2f,['gemini-2.5-flash'],"SELECT
+  SUM(gmv)
+FROM fact_orders
+WHERE
+  is_delivered = TRUE","SELECT
+  SUM(gmv)
+FROM fact_orders
+WHERE
+  is_delivered = TRUE",True,True,False,False,0,SUCCESS,1.0,2.9905724998097867,0.0019367001950740814,WRONG_RESULT,"Column mismatch: generated ['sum(gmv)'], expected ['delivered_gmv']",,3.009
+C04,gmv_vs_payments,"What is the total payment value recorded across all orders, regardless of order status?",v1,50145341a9d96c2bad8b02d46569f45430a7155d85a09c3e2c533f6e0d3f7c2f,['gemini-2.5-flash'],SELECT SUM(payment_total) FROM fact_orders,SELECT SUM(payment_total) FROM fact_orders,True,True,False,False,0,SUCCESS,1.0,1.6317521999590099,0.002109199995175004,WRONG_RESULT,"Column mismatch: generated ['sum(payment_total)'], expected ['total_payment_value']",,1.64
+C05,repeat_customers,"Among people with at least one non-canceled order, what percentage placed at least two non-canceled orders? Return the eligible population, repeat-customer count, and percentage.",v1,50145341a9d96c2bad8b02d46569f45430a7155d85a09c3e2c533f6e0d3f7c2f,['gemini-2.5-flash'],"SELECT
+  COUNT(CASE WHEN non_canceled_order_count >= 1 THEN customer_unique_id END) AS eligible_population,
+  COUNT(CASE WHEN non_canceled_order_count >= 2 THEN customer_unique_id END) AS repeat_customer_count,
+  ROUND(COUNT(CASE WHEN non_canceled_order_count >= 2 THEN customer_unique_id END) * 100.0 / COUNT(CASE WHEN non_canceled_order_count >= 1 THEN customer_unique_id END), 2) AS repeat_customer_percentage
+FROM customer_metrics","SELECT
+  COUNT(CASE WHEN non_canceled_order_count >= 1 THEN customer_unique_id END) AS eligible_population,
+  COUNT(CASE WHEN non_canceled_order_count >= 2 THEN customer_unique_id END) AS repeat_customer_count,
+  ROUND(COUNT(CASE WHEN non_canceled_order_count >= 2 THEN customer_unique_id END) * 100.0 / COUNT(CASE WHEN non_canceled_order_count >= 1 THEN customer_unique_id END), 2) AS repeat_customer_percentage
+FROM customer_metrics",True,True,False,False,0,SUCCESS,1.0,2.6800726000219584,0.006131800124421716,WRONG_RESULT,"Column mismatch: generated ['eligible_population', 'repeat_customer_count', 'repeat_customer_percentage'], expected ['eligible_customers', 'repeat_customers', 'repeat_customer_pct']",,2.705
+C06,monthly_gmv,"Show delivered GMV for each calendar year, using the order purchase month.",v1,50145341a9d96c2bad8b02d46569f45430a7155d85a09c3e2c533f6e0d3f7c2f,['gemini-2.5-flash'],"SELECT
+  EXTRACT(YEAR FROM month) AS calendar_year,
+  SUM(gmv) AS delivered_gmv
+FROM monthly_kpis
+GROUP BY
+  calendar_year
+ORDER BY
+  calendar_year","SELECT
+  EXTRACT(YEAR FROM month) AS calendar_year,
+  SUM(gmv) AS delivered_gmv
+FROM monthly_kpis
+GROUP BY
+  calendar_year
+ORDER BY
+  calendar_year",True,True,True,True,0,SUCCESS,3.0,1.715917799854651,0.001773499883711338,CORRECT,Complete result sets match.,,1.74
+C07,month_over_month,"For the five latest complete months, show month, delivered GMV, previous-month GMV, and month-over-month GMV growth percentage.",v1,50145341a9d96c2bad8b02d46569f45430a7155d85a09c3e2c533f6e0d3f7c2f,['gemini-2.5-flash'],"SELECT
+  month,
+  gmv AS delivered_gmv,
+  previous_month_gmv,
+  mom_gmv_growth_pct
+FROM monthly_kpis
+WHERE
+  is_partial_month = FALSE
+ORDER BY
+  month DESC
+LIMIT 5","SELECT
+  month,
+  gmv AS delivered_gmv,
+  previous_month_gmv,
+  mom_gmv_growth_pct
+FROM monthly_kpis
+WHERE
+  is_partial_month = FALSE
+ORDER BY
+  month DESC
+LIMIT 5",True,True,False,False,0,SUCCESS,5.0,5.408525299979374,0.0023939998354762793,WRONG_RESULT,Result values do not match.,,5.433
+C08,category_sales,Which five product categories generated the highest monetary sales value? Show category and sales in R$.,v1,50145341a9d96c2bad8b02d46569f45430a7155d85a09c3e2c533f6e0d3f7c2f,['gemini-2.5-flash'],"SELECT
+  product_category_name,
+  sales
+FROM category_metrics
+ORDER BY
+  sales DESC
+LIMIT 5","SELECT
+  product_category_name,
+  sales
+FROM category_metrics
+ORDER BY
+  sales DESC
+LIMIT 5",True,True,False,False,0,SUCCESS,5.0,2.109193299897015,0.0019434001296758652,WRONG_RESULT,"Column mismatch: generated ['product_category_name', 'sales'], expected ['product_category_name', 'sales_brl']",,2.126
+C11,ambiguous_metric,What was the business's revenue?,v1,50145341a9d96c2bad8b02d46569f45430a7155d85a09c3e2c533f6e0d3f7c2f,['gemini-3.5-flash-lite'],,,,,,,0,NOT_EXECUTED,,5.47181270015426,0.0,MANUAL_REVIEW,Grade separately against expected_behavior.,"To provide the correct revenue figure, could you please clarify whether you are looking for the total GMV (Gross Merchandise Value, which includes delivered order item value plus freight) across all delivered orders, or the lifetime GMV across all customers, and whether you would like this for a specific time period (such as a particular month or year)?",5.472
+C12,ambiguous_metric,Who were the best customers?,v1,50145341a9d96c2bad8b02d46569f45430a7155d85a09c3e2c533f6e0d3f7c2f,['gemini-3.5-flash-lite'],,,,,,,0,NOT_EXECUTED,,6.470387800130993,0.0,MANUAL_REVIEW,Grade separately against expected_behavior.,"To determine who the ""best customers"" are, could you please clarify how you would like them measured? For example, should we rank them by their total lifetime GMV (lifetime_gmv), their total number of orders (order_count), or their non-canceled order count (non_canceled_order_count)?",6.471
+C21,tempting_wrong_default,Calculate the repeat-customer rate using customer_id as the customer identifier.,v1,50145341a9d96c2bad8b02d46569f45430a7155d85a09c3e2c533f6e0d3f7c2f,['gemini-2.5-flash'],,,,,,,0,NOT_EXECUTED,,5.753775899996981,0.0,MANUAL_REVIEW,Grade separately against expected_behavior.,"You've asked to calculate the repeat-customer rate using `customer_id`, but `fact_orders.customer_id` is an order-level identifier. This means a single customer (person) who places multiple orders will have a different `customer_id` for each order, or at least `customer_id` does not uniquely identify a person across all their orders.
+
+To accurately identify and track individual people and their repeat purchase behavior, you should use `customer_metrics.customer_unique_id`. This column provides a unique identifier for each person, allowing you to correctly determine how many distinct people have placed more than one order.
+
+Therefore, the correct way to define the person-level repeat-customer rate is to use `customer_metrics.customer_unique_id`. A person is considered a repeat customer if they have placed more than one non-canceled order, which is directly indicated by the `is_repeat_non_canceled` column in the `customer_metrics` table.
+
+The correct person-level definition for the repeat-customer rate would be:
+(Number of unique `customer_unique_id`s where `is_repeat_non_canceled` is TRUE / Total number of unique `customer_unique_id`s) * 100.",5.754
+C22,multi_step_logic,"For each state, count customers with at least two non-canceled orders and calculate their average lifetime GMV. Sort by repeat-customer count descending.",v1,50145341a9d96c2bad8b02d46569f45430a7155d85a09c3e2c533f6e0d3f7c2f,['gemini-3.5-flash-lite'],"SELECT 
+    most_recent_state AS customer_state,
+    COUNT(customer_unique_id) AS repeat_customer_count,
+    AVG(lifetime_gmv) AS avg_lifetime_gmv
+FROM customer_metrics
+WHERE is_repeat_non_canceled = TRUE
+GROUP BY most_recent_state
+ORDER BY repeat_customer_count DESC","SELECT 
+    most_recent_state AS customer_state,
+    COUNT(customer_unique_id) AS repeat_customer_count,
+    AVG(lifetime_gmv) AS avg_lifetime_gmv
+FROM customer_metrics
+WHERE is_repeat_non_canceled = TRUE
+GROUP BY most_recent_state
+ORDER BY repeat_customer_count DESC",True,True,False,False,0,SUCCESS,27.0,6.249181899940595,0.004518500063568354,WRONG_RESULT,"Column mismatch: generated ['customer_state', 'repeat_customer_count', 'avg_lifetime_gmv'], expected ['customer_state', 'repeat_customers', 'avg_lifetime_gmv']",,6.275
