@@ -69,6 +69,7 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+
 def normalize(value):
 
     if value is None:
@@ -77,7 +78,10 @@ def normalize(value):
     if hasattr(value, "to_pydatetime"):
         value = value.to_pydatetime()
 
-    if isinstance(value, (datetime, date)):
+    if isinstance(value, datetime):
+        return value.isoformat(timespec="microseconds")
+
+    if isinstance(value, date):
         return value.isoformat()
 
     if hasattr(value, "item"):
@@ -88,6 +92,25 @@ def normalize(value):
 
     if isinstance(value, Decimal):
         return float(value)
+
+    if isinstance(value, str):
+
+        text = value.strip()
+
+        try:
+            parsed = datetime.fromisoformat(
+                text.replace("Z", "+00:00")
+            )
+
+            return parsed.isoformat(
+                timespec="microseconds"
+            )
+
+        except ValueError:
+            try:
+                return date.fromisoformat(text).isoformat()
+            except ValueError:
+                pass
 
     return value
 
@@ -103,8 +126,9 @@ def values_equal(a, b):
     if isinstance(a, bool) or isinstance(b, bool):
         return a == b
 
-    if isinstance(a, (int, float, Decimal)) and isinstance(
-        b, (int, float, Decimal)
+    if (
+        isinstance(a, (int, float, Decimal))
+        and isinstance(b, (int, float, Decimal))
     ):
         return math.isclose(
             float(a),
@@ -115,7 +139,6 @@ def values_equal(a, b):
 
     return str(a) == str(b)
 
-
 def clean_sql(sql):
 
     sql = (sql or "").strip()
@@ -125,7 +148,6 @@ def clean_sql(sql):
         sql = sql.replace("```", "").strip()
 
     return sql.rstrip(";").strip()
-
 
 # ==================================================
 # JSONL RAW RESPONSE LOGGER
