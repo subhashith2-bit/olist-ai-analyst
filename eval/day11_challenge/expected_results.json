@@ -1,0 +1,1049 @@
+{
+  "C01": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "distinct_customers"
+    ],
+    "rows": [
+      {
+        "distinct_customers": 96096
+      }
+    ]
+  },
+  "C02": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "delivered_orders"
+    ],
+    "rows": [
+      {
+        "delivered_orders": 96478
+      }
+    ]
+  },
+  "C03": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "delivered_gmv"
+    ],
+    "rows": [
+      {
+        "delivered_gmv": 15419773.75
+      }
+    ]
+  },
+  "C04": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "total_payment_value"
+    ],
+    "rows": [
+      {
+        "total_payment_value": 16008872.12
+      }
+    ]
+  },
+  "C05": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "eligible_customers",
+      "repeat_customers",
+      "repeat_customer_pct"
+    ],
+    "rows": [
+      {
+        "eligible_customers": 95560,
+        "repeat_customers": 2924,
+        "repeat_customer_pct": 3.06
+      }
+    ]
+  },
+  "C06": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "calendar_year",
+      "delivered_gmv"
+    ],
+    "rows": [
+      {
+        "calendar_year": 2016,
+        "delivered_gmv": 46653.74
+      },
+      {
+        "calendar_year": 2017,
+        "delivered_gmv": 6921535.24
+      },
+      {
+        "calendar_year": 2018,
+        "delivered_gmv": 8451584.77
+      }
+    ]
+  },
+  "C07": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "month",
+      "delivered_gmv",
+      "previous_month_gmv",
+      "mom_gmv_growth_pct"
+    ],
+    "rows": [
+      {
+        "month": "2018-09-01T00:00:00.000",
+        "delivered_gmv": 0.0,
+        "previous_month_gmv": 985491.64,
+        "mom_gmv_growth_pct": -100.0
+      },
+      {
+        "month": "2018-08-01T00:00:00.000",
+        "delivered_gmv": 985491.64,
+        "previous_month_gmv": 1027807.28,
+        "mom_gmv_growth_pct": -4.12
+      },
+      {
+        "month": "2018-07-01T00:00:00.000",
+        "delivered_gmv": 1027807.28,
+        "previous_month_gmv": 1011978.29,
+        "mom_gmv_growth_pct": 1.56
+      },
+      {
+        "month": "2018-06-01T00:00:00.000",
+        "delivered_gmv": 1011978.29,
+        "previous_month_gmv": 1128774.52,
+        "mom_gmv_growth_pct": -10.35
+      },
+      {
+        "month": "2018-05-01T00:00:00.000",
+        "delivered_gmv": 1128774.52,
+        "previous_month_gmv": 1132878.93,
+        "mom_gmv_growth_pct": -0.36
+      }
+    ]
+  },
+  "C08": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "product_category_name",
+      "sales_brl"
+    ],
+    "rows": [
+      {
+        "product_category_name": "beleza_saude",
+        "sales_brl": 1233131.72
+      },
+      {
+        "product_category_name": "relogios_presentes",
+        "sales_brl": 1166176.98
+      },
+      {
+        "product_category_name": "cama_mesa_banho",
+        "sales_brl": 1023434.76
+      },
+      {
+        "product_category_name": "esporte_lazer",
+        "sales_brl": 954852.55
+      },
+      {
+        "product_category_name": "informatica_acessorios",
+        "sales_brl": 888724.61
+      }
+    ]
+  },
+  "C09": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "most_recent_state",
+      "customer_unique_id",
+      "lifetime_gmv",
+      "state_rank"
+    ],
+    "rows": [
+      {
+        "most_recent_state": "AC",
+        "customer_unique_id": "62a459e5629b03dd73134964df732077",
+        "lifetime_gmv": 1251.7,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "AC",
+        "customer_unique_id": "086d6b5b5ba195a91aa0a6ec8e75d1a4",
+        "lifetime_gmv": 995.18,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "AC",
+        "customer_unique_id": "3947ca729a860c522a64a49d762baada",
+        "lifetime_gmv": 905.93,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "AL",
+        "customer_unique_id": "03adb96012772d4374285b6a701f3da9",
+        "lifetime_gmv": 2269.98,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "AL",
+        "customer_unique_id": "9b661514ad84d0489ac73d9e24cbf169",
+        "lifetime_gmv": 1942.0,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "AL",
+        "customer_unique_id": "5a1f8efaa6ce666e9622bf2e22c42aac",
+        "lifetime_gmv": 1658.81,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "AM",
+        "customer_unique_id": "23841d4abf4583dec7773f3bd2fe267d",
+        "lifetime_gmv": 1853.75,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "AM",
+        "customer_unique_id": "64b97e6d3c070dd372d6310ff2c632f7",
+        "lifetime_gmv": 1384.74,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "AM",
+        "customer_unique_id": "dff33bfc45ae0becc55ce9b50acd4073",
+        "lifetime_gmv": 1275.75,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "AP",
+        "customer_unique_id": "7a44821edf14b2b2ef3ffb2c6e837e5b",
+        "lifetime_gmv": 1482.42,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "AP",
+        "customer_unique_id": "f03553cc2a5d9a0d2b945ccf7f4c54bc",
+        "lifetime_gmv": 1475.08,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "AP",
+        "customer_unique_id": "6f932f011a8e866d632f58cc7580a7f5",
+        "lifetime_gmv": 1049.53,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "BA",
+        "customer_unique_id": "76a08544f95591acec0d4c976054c459",
+        "lifetime_gmv": 3358.24,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "BA",
+        "customer_unique_id": "be825ddd3b40db3f91bf05b4e9435d56",
+        "lifetime_gmv": 3122.72,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "BA",
+        "customer_unique_id": "ff0ae98646e7bbb41cf0f0d3991fef98",
+        "lifetime_gmv": 3048.27,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "CE",
+        "customer_unique_id": "149b43a4776ea0a773ac75bc58830fb9",
+        "lifetime_gmv": 2734.11,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "CE",
+        "customer_unique_id": "1a3a962a15f8c6ee0178e1102387d3cc",
+        "lifetime_gmv": 2223.12,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "CE",
+        "customer_unique_id": "ac32c69c438fa163767f5aa5c4d0b6e1",
+        "lifetime_gmv": 1925.77,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "DF",
+        "customer_unique_id": "edf81e1f3070b9dac83ec83dacdbb9bc",
+        "lifetime_gmv": 4194.76,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "DF",
+        "customer_unique_id": "5d09b0d82126457e2a8ebfb9c9a1ffc4",
+        "lifetime_gmv": 3736.22,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "DF",
+        "customer_unique_id": "03796b63235e0e0a299084988c662c7e",
+        "lifetime_gmv": 3602.47,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "ES",
+        "customer_unique_id": "763c8b1c9c68a0229c42c9fc6f662b93",
+        "lifetime_gmv": 7274.88,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "ES",
+        "customer_unique_id": "459bef486812aa25204be022145caa62",
+        "lifetime_gmv": 6922.21,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "ES",
+        "customer_unique_id": "1a3d1e8b28c0ee27c23333ee108c47e6",
+        "lifetime_gmv": 1924.03,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "GO",
+        "customer_unique_id": "030a810edeec1ceea314282513023587",
+        "lifetime_gmv": 2794.5,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "GO",
+        "customer_unique_id": "fa094305fdb6062436c99adba7d53dde",
+        "lifetime_gmv": 2267.28,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "GO",
+        "customer_unique_id": "698e1cf81d01a3d389d96145f7fa6df8",
+        "lifetime_gmv": 2262.8,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "MA",
+        "customer_unique_id": "1b76903617af13189607a36b0469f6f3",
+        "lifetime_gmv": 3195.74,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "MA",
+        "customer_unique_id": "c53a15252bb69a238a59b79c58a84bcf",
+        "lifetime_gmv": 2338.48,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "MA",
+        "customer_unique_id": "ef7361e14a64f77990f58e9c571e2f9a",
+        "lifetime_gmv": 2091.33,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "MG",
+        "customer_unique_id": "4007669dec559734d6f53e029e360987",
+        "lifetime_gmv": 6081.54,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "MG",
+        "customer_unique_id": "fa562ef24d41361e476e748681810e1e",
+        "lifetime_gmv": 4175.26,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "MG",
+        "customer_unique_id": "ca27f3dac28fb1063faddd424c9d95fa",
+        "lifetime_gmv": 4163.51,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "MS",
+        "customer_unique_id": "dc4802a71eae9be1dd28f5d788ceb526",
+        "lifetime_gmv": 6929.31,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "MS",
+        "customer_unique_id": "0f75637a7e2f7b6ae43665d1f7d0ca5d",
+        "lifetime_gmv": 3044.12,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "MS",
+        "customer_unique_id": "8a8a3b96590da699865fa7e07e0e08ff",
+        "lifetime_gmv": 2133.69,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "MT",
+        "customer_unique_id": "adfa1cab2b2c8706db21bb13c0a1beb1",
+        "lifetime_gmv": 3242.84,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "MT",
+        "customer_unique_id": "84056c11d63b679a61f195ef043505f4",
+        "lifetime_gmv": 2487.24,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "MT",
+        "customer_unique_id": "afc8f3a11a809a74e5eef0bda1de6b9c",
+        "lifetime_gmv": 2124.78,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "PA",
+        "customer_unique_id": "5e713be0853d8986528d7869a0811d2b",
+        "lifetime_gmv": 4042.74,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "PA",
+        "customer_unique_id": "e79c794eb044c594d923722240125052",
+        "lifetime_gmv": 2252.66,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "PA",
+        "customer_unique_id": "0b8f48c242246419f92b6c43b0165010",
+        "lifetime_gmv": 1657.11,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "PB",
+        "customer_unique_id": "48e1ac109decbb87765a3eade6854098",
+        "lifetime_gmv": 4681.78,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "PB",
+        "customer_unique_id": "95a744604de66a2e40e18086e69be4f2",
+        "lifetime_gmv": 3406.47,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "PB",
+        "customer_unique_id": "fff5eb4918b2bf4b2da476788d42051c",
+        "lifetime_gmv": 2844.96,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "PE",
+        "customer_unique_id": "3fec1a05177762f279472253113d568a",
+        "lifetime_gmv": 3792.59,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "PE",
+        "customer_unique_id": "6f00d356a4be20527662aaf12116baab",
+        "lifetime_gmv": 3184.55,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "PE",
+        "customer_unique_id": "fffcf5a5ff07b0908bd4e2dbc735a684",
+        "lifetime_gmv": 2067.42,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "PI",
+        "customer_unique_id": "a7ca51c5d161c34444a45ff503b78b0c",
+        "lifetime_gmv": 1989.75,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "PI",
+        "customer_unique_id": "66b219a06a37d7129406e32d295a46fb",
+        "lifetime_gmv": 1816.11,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "PI",
+        "customer_unique_id": "9fc8316f4c0d0601664216e0a9327ed5",
+        "lifetime_gmv": 1727.67,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "PR",
+        "customer_unique_id": "895617ab63a9ad8881d9470f7427cd25",
+        "lifetime_gmv": 3126.5,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "PR",
+        "customer_unique_id": "c21e93b1d7b7a416d0f36fa6ebc1d60a",
+        "lifetime_gmv": 2827.0,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "PR",
+        "customer_unique_id": "f140f377d666848e3712b51a2734d120",
+        "lifetime_gmv": 2713.36,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "RJ",
+        "customer_unique_id": "0a0a92112bd4c708ca5fde585afaa872",
+        "lifetime_gmv": 13664.08,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "RJ",
+        "customer_unique_id": "da122df9eeddfedc1dc1f5349a1a690c",
+        "lifetime_gmv": 7571.63,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "RJ",
+        "customer_unique_id": "a229eba70ec1c2abef51f04987deb7a5",
+        "lifetime_gmv": 4445.5,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "RN",
+        "customer_unique_id": "6ae98e2bdf8d09e86cd16479fa511f9e",
+        "lifetime_gmv": 1821.82,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "RN",
+        "customer_unique_id": "38e482d7770a43f5929378c4dec76d5e",
+        "lifetime_gmv": 1789.02,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "RN",
+        "customer_unique_id": "c11f76d3806da64a4c64ea47627444e2",
+        "lifetime_gmv": 1784.2,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "RO",
+        "customer_unique_id": "d3ef55d6de8e4be1d4b905e8169224b5",
+        "lifetime_gmv": 2452.12,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "RO",
+        "customer_unique_id": "c705e3b98b76bd8e56d09625ac94216a",
+        "lifetime_gmv": 2114.63,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "RO",
+        "customer_unique_id": "fad1bbf902fbdf64f92f33d010ab8cb7",
+        "lifetime_gmv": 1500.19,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "RR",
+        "customer_unique_id": "858ec48dbaddd52e729e8acdc8d2d108",
+        "lifetime_gmv": 994.77,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "RR",
+        "customer_unique_id": "7d0983269f825d3112e5a64364b1258a",
+        "lifetime_gmv": 763.25,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "RR",
+        "customer_unique_id": "660faf14e9201af9e1c4f65968010944",
+        "lifetime_gmv": 730.95,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "RS",
+        "customer_unique_id": "c8460e4251689ba205045f3ea17884a1",
+        "lifetime_gmv": 4655.88,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "RS",
+        "customer_unique_id": "7a96eb0a685f5c19b7dad29fc802aa64",
+        "lifetime_gmv": 3297.4,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "RS",
+        "customer_unique_id": "8e07cbdbbb24328ece74135e2a81405b",
+        "lifetime_gmv": 2455.12,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "SC",
+        "customer_unique_id": "931eabdf0636b8fd60369a8d759917d6",
+        "lifetime_gmv": 3666.42,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "SC",
+        "customer_unique_id": "bbeb907759ef5fc169099af3c88d535d",
+        "lifetime_gmv": 3209.72,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "SC",
+        "customer_unique_id": "46450c74a0d8c5ca9395da1daac6c120",
+        "lifetime_gmv": 3184.34,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "SE",
+        "customer_unique_id": "2f0ce2fb407114dbfa866f22c7cf9e9d",
+        "lifetime_gmv": 1729.98,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "SE",
+        "customer_unique_id": "79e12483f9b14c3254db94bd137a4b70",
+        "lifetime_gmv": 1480.73,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "SE",
+        "customer_unique_id": "8be5c6cc1011c8a882d3bac857955b3d",
+        "lifetime_gmv": 1368.87,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "SP",
+        "customer_unique_id": "ff4159b92c40ebe40454e3e6a7c35ed6",
+        "lifetime_gmv": 6726.66,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "SP",
+        "customer_unique_id": "eebb5dda148d3893cdaf5b5ca3040ccb",
+        "lifetime_gmv": 4764.34,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "SP",
+        "customer_unique_id": "edde2314c6c30e864a128ac95d6b2112",
+        "lifetime_gmv": 4513.32,
+        "state_rank": 3
+      },
+      {
+        "most_recent_state": "TO",
+        "customer_unique_id": "81d8bf17c9e450228efeedd2603edfaa",
+        "lifetime_gmv": 2784.16,
+        "state_rank": 1
+      },
+      {
+        "most_recent_state": "TO",
+        "customer_unique_id": "92ce8d58d57d7a8f8b2d5ca4b9810b64",
+        "lifetime_gmv": 2094.44,
+        "state_rank": 2
+      },
+      {
+        "most_recent_state": "TO",
+        "customer_unique_id": "985289b5cb474a6e97bfe8c85f0aee74",
+        "lifetime_gmv": 1415.8,
+        "state_rank": 3
+      }
+    ]
+  },
+  "C10": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "customer_state"
+    ],
+    "rows": []
+  },
+  "C13": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "acquisition_year",
+      "customer_count",
+      "avg_lifetime_gmv"
+    ],
+    "rows": [
+      {
+        "acquisition_year": 2016,
+        "customer_count": 326,
+        "avg_lifetime_gmv": 148.54
+      },
+      {
+        "acquisition_year": 2017,
+        "customer_count": 43708,
+        "avg_lifetime_gmv": 160.81
+      },
+      {
+        "acquisition_year": 2018,
+        "customer_count": 52062,
+        "avg_lifetime_gmv": 160.24
+      }
+    ]
+  },
+  "C14": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "customer_state",
+      "total_orders",
+      "cancellation_rate_pct"
+    ],
+    "rows": [
+      {
+        "customer_state": "RR",
+        "total_orders": 46,
+        "cancellation_rate_pct": 2.17
+      },
+      {
+        "customer_state": "RO",
+        "total_orders": 253,
+        "cancellation_rate_pct": 1.19
+      },
+      {
+        "customer_state": "PI",
+        "total_orders": 495,
+        "cancellation_rate_pct": 0.81
+      },
+      {
+        "customer_state": "SP",
+        "total_orders": 41746,
+        "cancellation_rate_pct": 0.78
+      },
+      {
+        "customer_state": "RJ",
+        "total_orders": 12852,
+        "cancellation_rate_pct": 0.67
+      },
+      {
+        "customer_state": "GO",
+        "total_orders": 2020,
+        "cancellation_rate_pct": 0.64
+      },
+      {
+        "customer_state": "MG",
+        "total_orders": 11635,
+        "cancellation_rate_pct": 0.55
+      },
+      {
+        "customer_state": "MA",
+        "total_orders": 747,
+        "cancellation_rate_pct": 0.54
+      },
+      {
+        "customer_state": "CE",
+        "total_orders": 1336,
+        "cancellation_rate_pct": 0.52
+      },
+      {
+        "customer_state": "SC",
+        "total_orders": 3637,
+        "cancellation_rate_pct": 0.52
+      },
+      {
+        "customer_state": "BA",
+        "total_orders": 3380,
+        "cancellation_rate_pct": 0.47
+      },
+      {
+        "customer_state": "RS",
+        "total_orders": 5466,
+        "cancellation_rate_pct": 0.46
+      },
+      {
+        "customer_state": "ES",
+        "total_orders": 2033,
+        "cancellation_rate_pct": 0.44
+      },
+      {
+        "customer_state": "PR",
+        "total_orders": 5045,
+        "cancellation_rate_pct": 0.44
+      },
+      {
+        "customer_state": "PA",
+        "total_orders": 975,
+        "cancellation_rate_pct": 0.41
+      },
+      {
+        "customer_state": "PB",
+        "total_orders": 536,
+        "cancellation_rate_pct": 0.37
+      },
+      {
+        "customer_state": "TO",
+        "total_orders": 280,
+        "cancellation_rate_pct": 0.36
+      },
+      {
+        "customer_state": "DF",
+        "total_orders": 2140,
+        "cancellation_rate_pct": 0.33
+      },
+      {
+        "customer_state": "PE",
+        "total_orders": 1652,
+        "cancellation_rate_pct": 0.3
+      },
+      {
+        "customer_state": "SE",
+        "total_orders": 350,
+        "cancellation_rate_pct": 0.29
+      },
+      {
+        "customer_state": "MS",
+        "total_orders": 715,
+        "cancellation_rate_pct": 0.28
+      },
+      {
+        "customer_state": "AL",
+        "total_orders": 413,
+        "cancellation_rate_pct": 0.24
+      },
+      {
+        "customer_state": "MT",
+        "total_orders": 907,
+        "cancellation_rate_pct": 0.22
+      },
+      {
+        "customer_state": "AC",
+        "total_orders": 81,
+        "cancellation_rate_pct": 0.0
+      },
+      {
+        "customer_state": "AM",
+        "total_orders": 148,
+        "cancellation_rate_pct": 0.0
+      },
+      {
+        "customer_state": "AP",
+        "total_orders": 68,
+        "cancellation_rate_pct": 0.0
+      },
+      {
+        "customer_state": "RN",
+        "total_orders": 485,
+        "cancellation_rate_pct": 0.0
+      }
+    ]
+  },
+  "C15": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "main_payment_type",
+      "order_count"
+    ],
+    "rows": [
+      {
+        "main_payment_type": "credit_card",
+        "order_count": 75221
+      },
+      {
+        "main_payment_type": "boleto",
+        "order_count": 19784
+      },
+      {
+        "main_payment_type": "voucher",
+        "order_count": 2905
+      },
+      {
+        "main_payment_type": "debit_card",
+        "order_count": 1527
+      },
+      {
+        "main_payment_type": null,
+        "order_count": 4
+      }
+    ]
+  },
+  "C16": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "delivered_orders"
+    ],
+    "rows": [
+      {
+        "delivered_orders": 96478
+      }
+    ]
+  },
+  "C22": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "customer_state",
+      "repeat_customers",
+      "avg_lifetime_gmv"
+    ],
+    "rows": [
+      {
+        "customer_state": "SP",
+        "repeat_customers": 1269,
+        "avg_lifetime_gmv": 278.12
+      },
+      {
+        "customer_state": "RJ",
+        "repeat_customers": 418,
+        "avg_lifetime_gmv": 321.04
+      },
+      {
+        "customer_state": "MG",
+        "repeat_customers": 333,
+        "avg_lifetime_gmv": 300.95
+      },
+      {
+        "customer_state": "RS",
+        "repeat_customers": 165,
+        "avg_lifetime_gmv": 316.99
+      },
+      {
+        "customer_state": "PR",
+        "repeat_customers": 144,
+        "avg_lifetime_gmv": 294.94
+      },
+      {
+        "customer_state": "SC",
+        "repeat_customers": 96,
+        "avg_lifetime_gmv": 368.19
+      },
+      {
+        "customer_state": "BA",
+        "repeat_customers": 91,
+        "avg_lifetime_gmv": 353.55
+      },
+      {
+        "customer_state": "DF",
+        "repeat_customers": 61,
+        "avg_lifetime_gmv": 241.21
+      },
+      {
+        "customer_state": "GO",
+        "repeat_customers": 61,
+        "avg_lifetime_gmv": 265.62
+      },
+      {
+        "customer_state": "ES",
+        "repeat_customers": 58,
+        "avg_lifetime_gmv": 323.95
+      },
+      {
+        "customer_state": "PE",
+        "repeat_customers": 36,
+        "avg_lifetime_gmv": 389.48
+      },
+      {
+        "customer_state": "MT",
+        "repeat_customers": 30,
+        "avg_lifetime_gmv": 280.88
+      },
+      {
+        "customer_state": "CE",
+        "repeat_customers": 23,
+        "avg_lifetime_gmv": 315.62
+      },
+      {
+        "customer_state": "PA",
+        "repeat_customers": 23,
+        "avg_lifetime_gmv": 292.81
+      },
+      {
+        "customer_state": "MA",
+        "repeat_customers": 18,
+        "avg_lifetime_gmv": 360.1
+      },
+      {
+        "customer_state": "MS",
+        "repeat_customers": 18,
+        "avg_lifetime_gmv": 292.44
+      },
+      {
+        "customer_state": "AL",
+        "repeat_customers": 12,
+        "avg_lifetime_gmv": 501.89
+      },
+      {
+        "customer_state": "PB",
+        "repeat_customers": 11,
+        "avg_lifetime_gmv": 412.8
+      },
+      {
+        "customer_state": "RN",
+        "repeat_customers": 11,
+        "avg_lifetime_gmv": 332.73
+      },
+      {
+        "customer_state": "RO",
+        "repeat_customers": 11,
+        "avg_lifetime_gmv": 332.93
+      },
+      {
+        "customer_state": "PI",
+        "repeat_customers": 10,
+        "avg_lifetime_gmv": 422.99
+      },
+      {
+        "customer_state": "SE",
+        "repeat_customers": 9,
+        "avg_lifetime_gmv": 413.83
+      },
+      {
+        "customer_state": "TO",
+        "repeat_customers": 7,
+        "avg_lifetime_gmv": 341.42
+      },
+      {
+        "customer_state": "AC",
+        "repeat_customers": 4,
+        "avg_lifetime_gmv": 461.09
+      },
+      {
+        "customer_state": "AM",
+        "repeat_customers": 3,
+        "avg_lifetime_gmv": 658.87
+      },
+      {
+        "customer_state": "AP",
+        "repeat_customers": 1,
+        "avg_lifetime_gmv": 605.83
+      },
+      {
+        "customer_state": "RR",
+        "repeat_customers": 1,
+        "avg_lifetime_gmv": 763.25
+      }
+    ]
+  },
+  "C23": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "year",
+      "delivered_gmv"
+    ],
+    "rows": [
+      {
+        "year": 2017,
+        "delivered_gmv": 127482.37
+      },
+      {
+        "year": 2018,
+        "delivered_gmv": 1077887.46
+      }
+    ]
+  },
+  "C24": {
+    "status": "REFERENCE_COMPUTED",
+    "columns": [
+      "calendar_year",
+      "delivered_gmv"
+    ],
+    "rows": [
+      {
+        "calendar_year": 2016,
+        "delivered_gmv": 46653.74
+      },
+      {
+        "calendar_year": 2017,
+        "delivered_gmv": 6921535.24
+      },
+      {
+        "calendar_year": 2018,
+        "delivered_gmv": 8451584.77
+      }
+    ]
+  }
+}
