@@ -398,7 +398,6 @@ Number of orders placed in a month by customers whose first recorded order occur
 
 **Source:** `monthly_kpis`
 
-**
 ## 8. Payment vs GMV Reconciliation
 
 Payment totals and GMV are maintained as separate business measures.
