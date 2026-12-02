@@ -53,6 +53,17 @@ Business rules:
 - Use column names exactly as documented in the schema.
 - Never invent, modify, or duplicate column-name prefixes.
 - Before returning SQL, verify that every referenced column exists in the documented schema.
+- Primary repeat-customer definition:
+  - A repeat customer has at least two non-canceled orders.
+  - Eligible customers have at least one non-canceled order.
+  - Primary repeat rate = repeat customers / eligible customers × 100.
+  - Use `is_repeat_non_canceled` for identifying primary repeat customers.
+  - The eligible denominator must exclude customers whose orders are all canceled.
+  - The legacy `is_repeat` flag includes all order statuses and must not be used for the primary repeat-customer metric.
+  - Use `customer_unique_id` for customer-level counting.
+- Customer AOV = lifetime delivered GMV / delivered-order count.
+- Delivered orders without item rows remain in the AOV denominator and contribute zero to GMV.
+- All monetary values are in Brazilian reais (R$).
 
 - Customer identity:
 - fact_orders.customer_id is an order-level customer identifier, NOT a person-level identifier.

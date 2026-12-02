@@ -24,12 +24,17 @@ the README, dashboard and resume.
 Note: Payment value and delivered-order GMV have different scopes.
 Do not treat them as interchangeable.
 
-## 3. Customer metrics
+## 3. Customer Metrics
 
 | Metric | Value | Definition |
 |---|---:|---|
-| Repeat customer rate | 3.12% | Customers with more than one order, regardless of order status |
-| Repeat customer rate excluding canceled orders | 3.04% | Repeat rate calculated after excluding canceled orders |
+| Unique customers | 96,096 | Distinct `customer_unique_id` values |
+| Eligible customers | 95,560 | Customers with at least one non-canceled order |
+| Repeat customers | 2,924 | Customers with at least two non-canceled orders |
+| **Primary repeat customer rate** | **3.06%** | 2,924 / 95,560 |
+| Legacy all-orders repeat rate | 3.12% | Customers with more than one order / all unique customers |
+
+The primary repeat-customer rate excludes customers whose orders are all canceled. The 3.12% rate is retained only as a historical all-orders variant.
 
 ## 4. Delivery performance
 

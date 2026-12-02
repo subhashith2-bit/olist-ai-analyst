@@ -68,6 +68,8 @@ GMV = Item Price + Freight Value
 
 AOV = Delivered-Order GMV / Number of Delivered Orders
 
+Delivered orders with no item rows remain in the denominator and contribute zero to delivered GMV.
+
 **Implementation:**
 
 - At customer level: Customer Lifetime GMV / Customer Delivered-Order Count.
@@ -155,27 +157,30 @@ COUNT(DISTINCT customer_unique_id)
 
 ### 5.2 Repeat Customer Rate
 
-**Business meaning:** Percentage of unique customers who placed more than one order.
+**Business meaning:** Percentage of eligible customers who placed at least two non-canceled orders.
 
 **Formula:**
 
-Repeat Rate = (Customers with 2+ Orders / Total Unique Customers) × 100
+Repeat Customer Rate = (Customers with 2+ Non-Canceled Orders / Customers with 1+ Non-Canceled Orders) × 100
 
-Two versions are calculated to show the effect of canceled orders.
+**Primary validated result:**
 
-| Definition | Repeat Rate |
+| Measure | Value |
 |---|---:|
-| All orders | 3.12% |
-| Excluding canceled orders | 3.04% |
-| Difference | 0.08 percentage points |
+| Eligible customers | 95,560 |
+| Repeat customers | 2,924 |
+| Repeat customer rate | 3.06% |
 
 **Implementation:**
 
-- `is_repeat` identifies customers with more than one order, including canceled orders.
-- `is_repeat_non_canceled` identifies customers with more than one non-canceled order.
-- Both rates use the total number of unique customers as the denominator.
+- `is_repeat_non_canceled` identifies customers with at least two non-canceled orders.
+- The denominator includes customers with at least one non-canceled order.
+- Customers whose orders are all canceled are excluded from the eligible population.
+- Customer identity is based on `customer_unique_id`, not `customer_id`.
 
-The difference is small, but both definitions are retained for transparency.
+**Legacy variant:**
+
+The previous all-orders repeat rate was 3.12%, using all 96,096 unique customers. This is retained as a historical variant and is not the primary project metric.
 
 **Source:** `customer_metrics`
 
@@ -201,6 +206,8 @@ Lifetime GMV = SUM(Customer Delivered-Order GMV)
 **Formula:**
 
 Customer AOV = Customer Lifetime GMV / Customer Delivered-Order Count
+
+Delivered orders with no item rows remain in the denominator and contribute zero to delivered GMV.
 
 **Implementation:**
 
@@ -376,6 +383,20 @@ Number of orders placed in a month by customers whose first recorded order occur
 | December 2016 | 1 |
 | September 2018 | 16 |
 | October 2018 | 4 |
+
+**Partial month:** A calendar month that does not contain a complete month's worth of data. This can happen when the dataset starts or ends partway through a month. Partial months may have fewer orders simply because fewer days are represented, so they should not be compared directly with complete months when evaluating monthly performance.
+
+### 7.8 Partial Month
+
+**Business meaning:** Identifies a calendar month for which the dataset does not cover the complete calendar month.
+
+**Interpretation:**
+
+- A partial month may contain fewer orders because only part of the month is represented in the dataset.
+- Partial months should not be compared directly with complete months when evaluating monthly order volume, GMV, or month-over-month growth.
+- A partial month is different from a low-volume month: low-volume is based on the fewer-than-100-orders threshold, while partial-month status is based on incomplete calendar coverage.
+
+**Source:** `monthly_kpis`
 
 **
 ## 8. Payment vs GMV Reconciliation
