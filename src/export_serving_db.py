@@ -10,7 +10,9 @@ TABLES = [
     "fact_orders",
     "customer_metrics",
     "category_metrics",
-    "monthly_kpis"
+    "monthly_kpis",
+    "monthly_category_gmv",
+    "monthly_state_gmv"
 ]
 
 

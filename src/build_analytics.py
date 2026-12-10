@@ -382,6 +382,54 @@ def main():
         "monthly_kpis:",
         con.sql("SELECT COUNT(*) FROM monthly_kpis").fetchall()[0][0]
     )
+
+    con.sql("""
+        CREATE OR REPLACE TABLE monthly_category_gmv AS
+        SELECT
+            DATE_TRUNC(
+                'month', f.order_purchase_timestamp
+            ) AS month,
+            COALESCE(
+                p.product_category_name, 'unknown'
+            ) AS category,
+            COUNT(DISTINCT f.order_id) AS orders,
+            SUM(i.price + i.freight_value) AS category_gmv
+        FROM clean_order_items i
+        LEFT JOIN clean_products p
+            ON i.product_id = p.product_id
+        INNER JOIN fact_orders f
+            ON i.order_id = f.order_id
+        WHERE f.order_status = 'delivered'
+        GROUP BY 1, 2
+    """)
+
+    print(
+        "monthly_category_gmv:",
+        con.sql(
+            "SELECT COUNT(*) FROM monthly_category_gmv"
+        ).fetchall()[0][0]
+    )
+
+    con.sql("""
+        CREATE OR REPLACE TABLE monthly_state_gmv AS
+        SELECT
+            DATE_TRUNC(
+                'month', order_purchase_timestamp
+            ) AS month,
+            COALESCE(customer_state, 'unknown') AS state,
+            COUNT(DISTINCT order_id) AS orders,
+            SUM(gmv) AS state_gmv
+        FROM fact_orders
+        WHERE order_status = 'delivered'
+        GROUP BY 1, 2
+    """)
+
+    print(
+        "monthly_state_gmv:",
+        con.sql(
+            "SELECT COUNT(*) FROM monthly_state_gmv"
+        ).fetchall()[0][0]
+    )
         # Final analytics validation
     print("\n===== ANALYTICS VALIDATION =====\n")
 
@@ -390,7 +438,9 @@ def main():
         "fact_orders",
         "customer_metrics",
         "category_metrics",
-        "monthly_kpis"
+        "monthly_kpis",
+        "monthly_category_gmv",
+        "monthly_state_gmv"
     ]
 
     for table in tables:

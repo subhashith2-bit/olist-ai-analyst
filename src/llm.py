@@ -18,15 +18,32 @@ RETRYABLE_SERVER_CODES = {500, 502, 503, 504}
 
 LAST_USED_MODEL = None
 
-api_key = os.getenv("GEMINI_API_KEY")
 
-if not api_key:
-    raise ValueError("GEMINI_API_KEY not found. Check your .env file.")
+client = None
 
-client = genai.Client(
-    api_key=api_key,
-    http_options=types.HttpOptions(timeout=20_000)
-)
+
+def get_client():
+    """Initialize Gemini only when an API call is requested."""
+
+    global client
+
+    if client is not None:
+        return client
+
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    if not api_key:
+        raise RuntimeError(
+            "GEMINI_API_KEY not found. Check your .env file."
+        )
+
+    client = genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(timeout=20_000)
+    )
+
+    return client
+
 
 
 def classify_429(error):
@@ -70,7 +87,7 @@ def call_fallback(prompt):
 
     print(f"Switching to fallback model: {FALLBACK_MODEL}")
 
-    response = client.models.generate_content(
+    response = get_client().models.generate_content(
         model=FALLBACK_MODEL,
         contents=prompt
     )
@@ -90,7 +107,7 @@ def call_llm(prompt):
     for attempt in range(1, MAX_ATTEMPTS + 1):
 
         try:
-            response = client.models.generate_content(
+            response = get_client().models.generate_content(
                 model=MODEL_NAME,
                 contents=prompt
             )
