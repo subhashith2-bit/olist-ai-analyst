@@ -1,0 +1,11 @@
+anomaly:
+  window: 6
+  threshold: 3.5
+
+report:
+  output_dir: reports
+  markdown_filename: monthly_business_report.md
+  json_filename: monthly_business_report.json
+
+llm:
+  enabled: true
