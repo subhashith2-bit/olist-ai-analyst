@@ -1,19 +1,504 @@
 # Olist AI Analyst Copilot
 
+An AI-powered business analytics project built using Python, DuckDB, SQL, and Streamlit to transform raw e-commerce data into reliable business insights, answer analytical questions, and generate automated business reports.
+
+The project focuses on building a practical analytics workflow that combines data engineering, business intelligence, statistical analysis, and controlled LLM integration.
+
+---
+
 ## 1. Project Overview
+
+The **Olist AI Analyst Copilot** is an end-to-end analytics project built using the Brazilian Olist e-commerce dataset.
+
+The goal is to simulate how a data analyst works with business data: ingesting raw datasets, cleaning and validating them, building analytical tables, investigating business performance, and communicating findings through reports.
+
+The project also explores how Large Language Models (LLMs) can assist with analytical questions while keeping SQL execution and numerical calculations controlled and verifiable.
+
+### Key Features
+
+- Automated ingestion of raw CSV datasets into DuckDB.
+- Repeatable data-cleaning and analytics pipeline.
+- Data quality checks and validation.
+- Business-focused analytical tables and KPIs.
+- SQL-based business analysis.
+- Text-to-SQL functionality with query guardrails.
+- Evaluation benchmark for analytical question answering.
+- Statistical anomaly detection.
+- AI-assisted business report generation.
+- Automated reporting using GitHub Actions.
+
+### Technology Stack
+
+| Area | Technologies |
+|---|---|
+| Programming | Python |
+| Data Analysis | Pandas, NumPy |
+| Database | DuckDB |
+| Querying | SQL |
+| SQL Guardrails | SQLGlot |
+| Visualization | Power BI, Streamlit |
+| LLM Integration | Gemini API |
+| Testing | Pytest |
+| Automation | GitHub Actions |
+| Version Control | Git, GitHub |
+
+---
 
 ## 2. Business Problem
 
+E-commerce businesses generate large amounts of data across orders, customers, products, payments, sellers, and reviews.
+
+However, raw transactional data is not immediately suitable for business analysis.
+
+Common challenges include:
+
+- Data spread across multiple related tables.
+- Duplicate records and missing values.
+- Incorrect aggregations caused by one-to-many joins.
+- Difficulty identifying meaningful business trends.
+- Time-consuming manual reporting.
+- Risk of inaccurate results when using LLMs to generate SQL or explain data.
+
+This project addresses these challenges by building a structured analytics pipeline and an AI-assisted analytical layer.
+
+### Business Questions
+
+The project explores questions such as:
+
+- What is the total delivered GMV?
+- How many unique customers have placed orders?
+- What is the customer repeat purchase rate?
+- Which product categories generate the highest GMV?
+- Which states contribute the most to business performance?
+- How does monthly GMV change over time?
+- What percentage of delivered orders arrive late?
+- Which months show unusual business performance?
+
+The objective is to turn these questions into reliable, reproducible analytical results.
+
+---
+
 ## 3. Dataset
+
+**Dataset:** Brazilian E-Commerce Public Dataset by Olist
+
+**Source:** Kaggle  
+https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+
+The dataset contains approximately 100,000 orders from a Brazilian e-commerce marketplace, covering multiple aspects of the order lifecycle.
+
+### Dataset Tables
+
+The project works with nine CSV datasets:
+
+1. Customers
+2. Orders
+3. Order Items
+4. Order Payments
+5. Order Reviews
+6. Products
+7. Sellers
+8. Geolocation
+9. Product Category Name Translation
+
+### Important Data Considerations
+
+- `customer_id` identifies a customer record associated with an order, while `customer_unique_id` identifies the actual customer across orders.
+- Orders can contain multiple items and payment records.
+- Joining multiple child tables without aggregation can cause double-counting.
+- Not every order represents a completed sale.
+- Delivered GMV is calculated using item price plus freight value for delivered orders.
+- Monetary values are represented in Brazilian reais (R$).
+
+### Dataset License
+
+The original Olist dataset is distributed under the **CC BY-NC-SA 4.0** license.
+
+Dataset attribution and license terms should be respected when using or redistributing the data and derived materials.
+
+Raw dataset files and local DuckDB databases are excluded from the Git repository.
+
+---
 
 ## 4. Architecture
 
+The project follows a modular architecture that separates data ingestion, cleaning, analytics, validation, and reporting.
+
+### Data Pipeline
+
+```text
+             Olist CSV Dataset
+                     |
+                     v
+               Load Raw Data
+                     |
+                     v
+              Raw DuckDB Tables
+                     |
+                     v
+               Data Cleaning
+                     |
+                     v
+              Clean DuckDB Tables
+                     |
+                     v
+             Analytics Engineering
+                     |
+                     v
+             Data Quality Checks
+                     |
+                     v
+             Serving Database
+                     |
+          +----------+----------+
+          |                     |
+          v                     v
+    AI Analyst Layer      Business Reporting
+          |                     |
+          v                     v
+    Text-to-SQL             KPI Analysis
+    Guardrails              Anomaly Detection
+    SQL Execution           Category/State Analysis
+    Result Validation       Gemini Narrative
+          |                     |
+          v                     v
+    Analytical Answers     Markdown / JSON Reports
+```
+
+### Main Pipeline Components
+
+| Component | Responsibility |
+|---|---|
+| `src/load_raw.py` | Loads the raw CSV datasets into DuckDB. |
+| `src/clean.py` | Applies cleaning and standardization rules. |
+| `src/build_analytics.py` | Builds analytical tables and business metrics. |
+| `src/checks.py` | Runs data quality checks. |
+| `src/export_serving_db.py` | Exports analytical tables into the serving database. |
+| `src/run_pipeline.py` | Executes the complete data pipeline. |
+| `src/llm.py` | Handles optional Gemini client initialization and LLM calls. |
+| `report/` | Contains automated business reporting components. |
+
+### Analytical Data Model
+
+The serving database contains analytical tables including:
+
+| Table | Description |
+|---|---|
+| `fact_orders` | Order-level analytical data. |
+| `customer_metrics` | Customer-level metrics. |
+| `category_metrics` | Product category performance. |
+| `monthly_kpis` | Monthly business KPIs. |
+| `monthly_category_gmv` | Monthly category-level GMV. |
+| `monthly_state_gmv` | Monthly state-level GMV. |
+
+These tables provide a structured foundation for business analysis and reporting.
+
+---
+
 ## 5. Results and Key Findings
+
+The project has produced the following validated analytical results.
+
+### Business Metrics
+
+| Metric | Result |
+|---|---:|
+| Total orders | 99,441 |
+| Unique customers | 96,096 |
+| Delivered orders | 96,478 |
+| Delivered GMV | R$ 15,419,773.75 |
+| Total payment value | R$ 16,008,872.12 |
+| Eligible customers for repeat analysis | 95,560 |
+| Repeat customers | 2,924 |
+| Customer repeat rate | 3.06% |
+| Late delivery rate | 6.77% |
+
+**Metric definitions and considerations:**
+
+- Delivered GMV includes item price and freight value for delivered orders.
+- Repeat purchase rate uses customers with at least one non-canceled order as the eligible population. Repeat customers have at least two non-canceled orders.
+- Late delivery rate is calculated using delivered orders with valid delivery dates.
+- Payment totals and GMV are different metrics and should not be treated as interchangeable.
+
+### Data Quality Results
+
+The data quality framework includes checks for:
+
+- Duplicate records.
+- Missing values.
+- Referential integrity.
+- Invalid date relationships.
+- Missing order items.
+- Payment inconsistencies.
+- Unexpected values in important business columns.
+
+The latest recorded validation run reported:
+
+- Total checks: 57
+- Passed: 55
+- Warnings: 2
+- Failed: 0
+
+Warnings are retained for investigation rather than silently modifying potentially meaningful source data.
+
+### SQL Evaluation Benchmark
+
+A benchmark was created to evaluate analytical question answering.
+
+| Evaluation Detail | Result |
+|---|---:|
+| Total benchmark questions | 24 |
+| Development questions | 12 |
+| Holdout questions | 12 |
+| SQL reference questions | 17 |
+| Strict exact-result accuracy | 29.41% |
+| Corrected order-aware semantic accuracy | 88.24% |
+
+The evaluation highlights why SQL result validation must consider more than whether a query executes successfully.
+
+In particular, result ordering and ranking logic can affect whether an analytical answer is correct.
+
+### Automated Business Reporting
+
+The project includes an automated reporting pipeline that detects unusual monthly GMV performance and generates a business-friendly report.
+
+The anomaly detection system uses:
+
+- A six-month historical baseline.
+- Robust Z-score calculation using median and median absolute deviation.
+- An anomaly threshold of 3.5.
+- Exclusion of partial and low-volume months from baseline selection.
+- A minimum of six eligible historical observations.
+
+#### Example Finding: November 2017
+
+The historical analysis identified November 2017 as an unusual GMV month.
+
+| Metric | Result |
+|---|---:|
+| Delivered GMV | R$ 1,153,364.20 |
+| Historical median GMV | R$ 606,341.88 |
+| Robust Z-score | 5.48 |
+
+The reporting system also identifies category-level and state-level contributions to the GMV change.
+
+For example, São Paulo (SP) was the largest state-level contributor in the generated report, accounting for 37.56% of the GMV change.
+
+Gemini is used to generate the business narrative from verified analytical facts. The generated narrative is checked for unsupported numerical claims, with a deterministic fallback available if the LLM fails.
+
+---
 
 ## 6. How to Run
 
+### Prerequisites
+
+- Python 3.12
+- Git
+- Kaggle account
+- Kaggle API access
+- Gemini API key (optional, for AI-generated reporting narratives)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/subhashith2-bit/olist-ai-analyst.git
+
+cd olist-ai-analyst
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+
+pip install -r requirements.txt
+```
+
+Install the Kaggle CLI if it is not already included:
+
+```bash
+pip install kaggle
+```
+
+### 4. Download the Dataset
+
+Configure Kaggle API authentication using your own Kaggle credentials.
+
+Download and extract the dataset into the expected directory:
+
+```bash
+mkdir data/raw
+
+kaggle datasets download -d olistbr/brazilian-ecommerce -p data/raw --unzip
+```
+
+The raw directory should contain the nine expected CSV files.
+
+### 5. Run the Complete Data Pipeline
+
+From the project root:
+
+```bash
+python src/run_pipeline.py
+```
+
+This executes the following stages:
+
+1. Raw data ingestion.
+2. Data cleaning.
+3. Analytics table creation.
+4. Data quality validation.
+5. Serving database export.
+
+### 6. Generate the Business Report
+
+Configure the optional Gemini API key in your local environment.
+
+The reporting configuration is available in:
+
+`report/config.yaml`
+
+Run the report generator:
+
+```bash
+python -m report.make_report
+```
+
+The generated reports are saved in the configured output directory.
+
+### 7. Run Automated Tests
+
+```bash
+python -m pytest tests/ -v
+```
+
+### Automated Execution
+
+The project also includes a GitHub Actions workflow for automated reporting.
+
+The workflow:
+
+1. Downloads the Olist dataset from Kaggle.
+2. Rebuilds the analytics database.
+3. Runs the reporting pipeline.
+4. Generates Markdown and JSON reports.
+5. Uploads the reports as downloadable workflow artifacts.
+
+The scheduled workflow runs every Monday at 02:00 UTC (07:30 AM IST), with an option for manual execution.
+
+Kaggle and Gemini credentials are stored as GitHub repository secrets rather than being committed to the repository.
+
+---
+
 ## 7. Data Quality Approach
+
+Data quality is treated as an important part of the analytics process rather than an optional final step.
+
+The project applies validation at different stages of the pipeline.
+
+### Key Validation Areas
+
+**1. Uniqueness**
+
+- Verify expected table grain.
+- Identify duplicate identifiers.
+- Ensure order-level tables contain the expected number of unique orders.
+
+**2. Completeness**
+
+- Identify missing values in important columns.
+- Investigate orders without associated items.
+- Handle missing product categories using an explicit placeholder.
+
+**3. Referential Integrity**
+
+- Check relationships between orders, customers, products, payments, and order items.
+- Identify records without matching parent records.
+
+**4. Business Logic Validation**
+
+- Check delivery and purchase date relationships.
+- Validate order status assumptions.
+- Exclude inappropriate order statuses from delivered sales calculations.
+
+**5. Aggregation Validation**
+
+- Aggregate one-to-many tables before joining them.
+- Reconcile payment totals.
+- Verify that category and state GMV aggregations agree with the relevant overall GMV.
+
+The pipeline reports warnings and failures separately so that potential data issues remain visible.
+
+---
 
 ## 8. Limitations
 
+The project has several limitations that should be considered when interpreting its outputs.
+
+### Dataset Limitations
+
+- The Olist dataset is historical rather than a live business data feed.
+- The dataset represents a specific Brazilian e-commerce marketplace.
+- Findings should not automatically be generalized to other businesses or markets.
+
+### Analytical Limitations
+
+- Business metrics depend on the definitions and filtering rules used.
+- Missing or incomplete source data can affect analytical results.
+- An anomaly indicates unusual statistical behavior, not necessarily a business problem or opportunity.
+- Category and geographic contributions describe observed changes, not proven causes.
+
+### LLM Limitations
+
+- LLM-generated narratives can contain unsupported statements.
+- SQL execution success does not guarantee analytical correctness.
+- Query guardrails reduce certain risks but do not guarantee that every generated query is meaningful.
+- Numerical verification cannot establish the truth of every qualitative statement.
+- Gemini availability and API limits can affect AI-generated reporting; deterministic fallback reporting is available.
+
+### Automation Limitations
+
+- Scheduled execution depends on GitHub Actions availability and successful dataset access.
+- Reports are based on the historical dataset downloaded during each execution.
+- GitHub Actions artifacts are temporary and subject to the configured retention period.
+
+---
+
 ## 9. Roadmap
+
+Potential improvements for future development include:
+
+- Expand the analytical question evaluation benchmark.
+- Improve SQL generation accuracy and ranking behavior.
+- Add more comprehensive SQL guardrails.
+- Expand numerical and semantic answer verification.
+- Add additional anomaly detection for late delivery, cancellations, and other KPIs.
+- Improve report presentation with charts and visual summaries.
+- Add more business-focused explanations and recommendations.
+- Expand Streamlit dashboard capabilities.
+- Improve automated testing and integration coverage.
+- Explore additional analytical use cases.
+
+---
+
+## Author
+
+**Subhashith N.**
+
+GitHub: https://github.com/subhashith2-bit
+
+---
+
+*This project is developed as a practical portfolio project to demonstrate skills in data analytics, SQL, Python, data quality, analytics engineering, AI-assisted analysis, and workflow automation.*
