@@ -174,3 +174,6 @@ def run_report():
     save_json_report(report_result, config)
 
     return report_result
+
+if __name__ == "__main__":
+    run_report()

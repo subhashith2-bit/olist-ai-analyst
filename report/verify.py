@@ -52,16 +52,20 @@ def verify_narrative_numbers(narrative, facts):
         add_number(state["gmv_change"])
         add_number(state["contribution_pct"])
 
-    # Remove numbered list prefixes before extracting values.
-    # Remove dates such as 2017-11 or 2017-11-25
-    cleaned = re.sub(r"\b\d{4}-\d{2}(?:-\d{2})?\b", "", narrative)
+        # Remove ISO dates.
+    cleaned = re.sub(
+        r"\b\d{4}-\d{2}(?:-\d{2})?\b",
+        "",
+        narrative
+    )
 
-    # Remove numbered Markdown headings such as ## 1. Performance Overview
-    cleaned = re.sub(r"(?m)^\s*#{1,6}\s*\d+\.\s*", "", cleaned)
-
-    # Remove numbered list labels such as 1. Category name
-    cleaned = re.sub(r"(?m)^\s*\d+\.\s*", "", cleaned)
-
+    # Remove numbered Markdown headings and list labels,
+    # including bold formatting such as **1. Heading**.
+    cleaned = re.sub(
+        r"(?m)^\s*(?:#{1,6}\s*)?[*_`]*\s*\d+\.[*_`]*\s*",
+        "",
+        cleaned
+    )
 
     # Match grouped numbers, decimal values and integers.
     matches = re.findall(
@@ -73,8 +77,8 @@ def verify_narrative_numbers(narrative, facts):
 
     for match in matches:
 
-        # Ignore standalone four-digit years.
-        if match.isdigit() and len(match) == 4:
+        # Ignore standalone four-digit years, including trailing punctuation.
+        if re.fullmatch(r"\d{4}[,.]?", match):
             continue
 
         try:
