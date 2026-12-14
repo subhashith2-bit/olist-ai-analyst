@@ -294,8 +294,7 @@ Gemini is used to generate the business narrative from verified analytical facts
 
 - Python 3.12
 - Git
-- Kaggle account
-- Kaggle API access
+- Kaggle account and API access
 - Gemini API key (optional, for AI-generated reporting narratives)
 
 ### 1. Clone the Repository
@@ -326,17 +325,11 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Install the Kaggle CLI if it is not already included:
-
-```bash
-pip install kaggle
-```
-
 ### 4. Download the Dataset
 
-Configure Kaggle API authentication using your own Kaggle credentials.
+Configure Kaggle API authentication using your own credentials.
 
-Download and extract the dataset into the expected directory:
+Download and extract the dataset:
 
 ```bash
 mkdir data/raw
@@ -354,7 +347,7 @@ From the project root:
 python src/run_pipeline.py
 ```
 
-This executes the following stages:
+This executes:
 
 1. Raw data ingestion.
 2. Data cleaning.
@@ -362,21 +355,34 @@ This executes the following stages:
 4. Data quality validation.
 5. Serving database export.
 
-### 6. Generate the Business Report
+### 6. Generate the Monthly KPI Report
 
 Configure the optional Gemini API key in your local environment.
 
-The reporting configuration is available in:
+Reporting configuration:
 
 `report/config.yaml`
 
-Run the report generator:
+Generate the report using the latest complete month available in the dataset:
 
 ```bash
 python -m report.make_report
 ```
 
-The generated reports are saved in the configured output directory.
+To generate a report using a specific month:
+
+```bash
+python -m report.make_report --as-of 2017-11
+```
+
+The `--as-of` argument accepts a month in `YYYY-MM` format. Partial months and months outside the available dataset are rejected.
+
+The default reporting cutoff is selected from the latest complete month in the dataset, rather than the current system date.
+
+Generated reports:
+
+- `reports/monthly_kpi_report.md`
+- `reports/monthly_kpi_report.json`
 
 ### 7. Run Automated Tests
 
@@ -384,23 +390,27 @@ The generated reports are saved in the configured output directory.
 python -m pytest tests/ -v
 ```
 
-### Automated Execution
+### Automated Monthly Execution
 
-The project also includes a GitHub Actions workflow for automated reporting.
+The project includes a GitHub Actions workflow for automated monthly KPI reporting.
 
 The workflow:
 
 1. Downloads the Olist dataset from Kaggle.
 2. Rebuilds the analytics database.
-3. Runs the reporting pipeline.
+3. Runs the monthly reporting pipeline.
 4. Generates Markdown and JSON reports.
 5. Uploads the reports as downloadable workflow artifacts.
 
-The scheduled workflow runs every Monday at 02:00 UTC (07:30 AM IST), with an option for manual execution.
+**Schedule:** Runs monthly on the 1st (UTC). Demonstrated on historical Olist data, so scheduled runs reproduce the same report.
 
-Kaggle and Gemini credentials are stored as GitHub repository secrets rather than being committed to the repository.
+The scheduled workflow is configured for 03:00 UTC on the first day of each month (08:30 AM IST). Manual execution is also available through `workflow_dispatch`.
 
----
+The schedule is configured but its first scheduled execution has not yet been observed. A successful manual run validates the workflow steps but does not prove that the scheduled trigger has fired.
+
+Kaggle and Gemini credentials are stored as GitHub repository secrets rather than committed to the repository.
+
+Generated reports are uploaded as workflow artifacts with a configured retention period of 30 days.
 
 ## 7. Data Quality Approach
 

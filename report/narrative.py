@@ -136,6 +136,46 @@ def generate_deterministic_narrative(facts):
     return "\n".join(lines)
 
 
+def generate_no_anomaly_narrative(as_of_month):
+    """
+    Generate a deterministic report when no eligible GMV
+    anomaly is detected.
+    """
+
+    return "\n".join([
+        "# Monthly KPI Report",
+        "",
+        "## 1. Reporting Overview",
+        "",
+        f"Reporting cutoff: {as_of_month}.",
+        "",
+        "## 2. Anomaly Detection",
+        "",
+        "No significant GMV anomalies were detected "
+        "within the available reporting period.",
+        "",
+        "## 3. Category Contributions",
+        "",
+        "No anomaly-specific category contribution analysis "
+        "was generated.",
+        "",
+        "## 4. Geographic Contributions",
+        "",
+        "No anomaly-specific geographic contribution analysis "
+        "was generated.",
+        "",
+        "## 5. Business Interpretation",
+        "",
+        "No significant GMV anomaly was identified using "
+        "the configured detection methodology.",
+        "This does not imply that overall business performance "
+        "was unchanged.",
+        "",
+        "*Narrative source: deterministic Python template.*"
+    ])
+
+
+
 def generate_narrative(facts, use_llm=True):
     """
     Generate a report using Gemini.

@@ -1,22 +1,59 @@
+
+# Virtual environment
 .venv/
+
+# Dataset files
 data/*
 !data/raw/
 data/raw/*
 !data/raw/README.txt
+
+# DuckDB databases and temporary files
 *.duckdb
+*.duckdb.tmp/
+
+# Environment variables and secrets
 .env
-__pycache__/
-# Python
+.env.*
+!.env.example
+
+# Python cache
 __pycache__/
 *.py[cod]
 
+# Testing and notebook cache
+.pytest_cache/
+.ipynb_checkpoints/
+
 # IDE settings
 .vscode/
-
-# Temporary DuckDB files
-*.duckdb.tmp/
 
 # Debug outputs
 output.txt
 *_diff.txt
 day9_test_output.txt
+
+# Generated reports
+reports/*.json
+reports/*.md
+
+# Temporary evaluation and debugging files
+baseline_*.txt
+*_output.txt
+inspect_*.py
+check_memory.py
+list_models.py
+test_ai_connection.py
+test_evaluation_comparison.py
+test_live_models.py
+test_quota_behaviour.py
+test_quota_handling.py
+project_structure.txt
+project_structure_clean.txt
+project_structure_filtered.txt
+schema_comparison.txt
+expected_sql_audit.txt
+holdout_runner.txt
+manual_prompt_section.txt
+enforce_limit_section.txt
+ask_analyst_*.txt
