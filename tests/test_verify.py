@@ -54,3 +54,32 @@ def test_incorrect_narrative_fails():
 
     assert result["passed"] is False
     assert len(result["unsupported_numbers"]) > 0
+
+
+def test_duplicate_currency_amount_is_allowed():
+    facts = sample_facts()
+
+    narrative = """
+    Delivered GMV was R$1,000.00.
+    Business interpretation: GMV remained R$1,000.00.
+    """
+
+    result = verify_narrative_numbers(narrative, facts)
+
+    assert result["passed"] is True
+    assert result["unsupported_numbers"] == []
+    assert result["duplicate_currency_values"] == [1000.00]
+
+
+def test_different_currency_formats_are_detected_as_duplicates():
+    facts = sample_facts()
+
+    narrative = """
+    Delivered GMV was R$1,000.00.
+    The same GMV was R$ 1.000,00.
+    """
+
+    result = verify_narrative_numbers(narrative, facts)
+
+    assert result["passed"] is True
+    assert result["duplicate_currency_values"] == [1000.00]

@@ -56,7 +56,15 @@ def detect_gmv_anomalies(
         if len(history) < window:
             continue
 
-        historical_values = history["gmv"].tail(window).values
+        baseline = history.tail(window)
+
+        historical_values = baseline["gmv"].values
+
+        baseline_months = (
+            baseline["month"]
+            .dt.strftime("%Y-%m")
+            .tolist()
+        )
 
         score = calculate_robust_zscore(
             current["gmv"],
@@ -71,7 +79,12 @@ def detect_gmv_anomalies(
             "gmv": current["gmv"],
             "historical_median": float(np.median(historical_values)),
             "robust_zscore": score,
-            "is_anomaly": abs(score) >= threshold
+            "is_anomaly": abs(score) >= threshold,
+            "baseline_months": baseline_months,
+            "baseline_start": baseline_months[0],
+            "baseline_end": baseline_months[-1],
+            "baseline_window": len(baseline_months),
+            "anomaly_threshold": threshold
         })
 
     return results
@@ -132,3 +145,26 @@ def compare_segment_gmv(
             "contribution_pct"
         ]
     ].sort_values("gmv_change", ascending=False).reset_index(drop=True)
+
+
+def select_top_contributors(comparison, top_n=5):
+    """
+    Select the strongest contributors in the direction
+    of the overall GMV change.
+    """
+
+    if comparison.empty:
+        return comparison.copy()
+
+    total_change = comparison["gmv_change"].sum()
+
+    if total_change > 0:
+        selected = comparison.nlargest(top_n, "gmv_change")
+
+    elif total_change < 0:
+        selected = comparison.nsmallest(top_n, "gmv_change")
+
+    else:
+        selected = comparison.head(0)
+
+    return selected.reset_index(drop=True)

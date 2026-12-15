@@ -1,3 +1,6 @@
+import pandas as pd
+from report.provenance.registry import get_provenance
+
 
 def build_gmv_anomaly_facts(
     anomaly,
@@ -9,8 +12,18 @@ def build_gmv_anomaly_facts(
     top_categories = category_comparison.head(5)
     top_states = state_comparison.head(5)
 
+    anomaly_month = anomaly["month"].strftime("%Y-%m")
+
+    # Calculate the immediately preceding calendar month.
+    year, month = map(int, anomaly_month.split("-"))
+    if month == 1:
+        comparison_month = f"{year - 1}-12"
+    else:
+        comparison_month = f"{year}-{month - 1:02d}"
+
     facts = {
-        "anomaly_month": anomaly["month"].strftime("%Y-%m"),
+        "anomaly_month": anomaly_month,
+        "comparison_period": comparison_month,
         "gmv": round(float(anomaly["gmv"]), 2),
         "historical_median": round(
             float(anomaly["historical_median"]), 2
@@ -18,6 +31,15 @@ def build_gmv_anomaly_facts(
         "robust_zscore": round(
             float(anomaly["robust_zscore"]), 2
         ),
+
+        "anomaly_metadata": {
+            "baseline_months": anomaly["baseline_months"],
+            "baseline_start": anomaly["baseline_start"],
+            "baseline_end": anomaly["baseline_end"],
+            "baseline_window": anomaly["baseline_window"],
+            "anomaly_threshold": anomaly["anomaly_threshold"]
+        },
+
         "top_categories": [],
         "top_states": []
     }
@@ -41,6 +63,154 @@ def build_gmv_anomaly_facts(
         })
 
     return facts
+
+
+
+def build_gmv_anomaly_fact_registry(
+    anomaly,
+    category_comparison,
+    state_comparison
+):
+    """Build an auditable registry of report facts."""
+
+    anomaly_month = anomaly["month"].strftime("%Y-%m")
+    previous_month = (
+        anomaly["month"] - pd.DateOffset(months=1)
+    ).strftime("%Y-%m")
+
+    registry = []
+
+    def add_fact(
+        fact_id,
+        name,
+        value,
+        unit,
+        period,
+        source_table,
+        source_query_id,
+        calculation,
+        entity=None,
+        comparison_period=None
+    ):
+        registry.append({
+            "fact_id": fact_id,
+            "name": name,
+            "value": (
+                round(float(value), 2)
+                if value is not None and pd.notna(value)
+                else None
+            ),
+            "unit": unit,
+            "period": period,
+            "comparison_period": comparison_period,
+            "entity": entity,
+            "source_table": source_table,
+            "source_query_id": source_query_id,
+            "calculation": calculation,
+            "provenance": get_provenance(source_query_id)
+        })
+
+    # Anomaly facts
+    add_fact(
+        "GMV_001",
+        "delivered_gmv",
+        anomaly["gmv"],
+        "BRL",
+        anomaly_month,
+        "monthly_kpis",
+        "Q_MONTHLY_KPI_GMV",
+        "Delivered GMV grouped by purchase month."
+    )
+
+    add_fact(
+        "ANOMALY_001",
+        "historical_median",
+        anomaly["historical_median"],
+        "BRL",
+        anomaly_month,
+        "monthly_kpis",
+        "PY_ROBUST_ANOMALY_V1",
+        "Median of the six preceding eligible monthly GMV values."
+    )
+
+    add_fact(
+        "ANOMALY_002",
+        "robust_zscore",
+        anomaly["robust_zscore"],
+        "score",
+        anomaly_month,
+        "monthly_kpis",
+        "PY_ROBUST_ANOMALY_V1",
+        "0.6745 multiplied by the difference from historical median, divided by MAD."
+    )
+
+    # Category facts
+    for index, (_, row) in enumerate(
+        category_comparison.head(5).iterrows(),
+        start=1
+    ):
+        category = row["category"]
+
+        add_fact(
+            f"CATEGORY_{index:03d}",
+            "category_gmv_change",
+            row["gmv_change"],
+            "BRL",
+            anomaly_month,
+            "monthly_category_gmv",
+            "Q_MONTHLY_CATEGORY_GMV",
+            "Current-month category GMV minus previous-month category GMV.",
+            entity=category,
+            comparison_period=previous_month
+        )
+
+        add_fact(
+            f"CATEGORY_PCT_{index:03d}",
+            "category_share_of_total_gmv_change",
+            row["contribution_pct"],
+            "percent",
+            anomaly_month,
+            "monthly_category_gmv",
+            "PY_SEGMENT_GMV_COMPARISON_V1",
+            "Category GMV change divided by total category GMV change, multiplied by 100.",
+            entity=category,
+            comparison_period=previous_month
+        )
+
+    # State facts
+    for index, (_, row) in enumerate(
+        state_comparison.head(5).iterrows(),
+        start=1
+    ):
+        state = row["state"]
+
+        add_fact(
+            f"STATE_{index:03d}",
+            "state_gmv_change",
+            row["gmv_change"],
+            "BRL",
+            anomaly_month,
+            "monthly_state_gmv",
+            "Q_MONTHLY_STATE_GMV",
+            "Current-month state GMV minus previous-month state GMV.",
+            entity=state,
+            comparison_period=previous_month
+        )
+
+        add_fact(
+            f"STATE_PCT_{index:03d}",
+            "state_share_of_total_gmv_change",
+            row["contribution_pct"],
+            "percent",
+            anomaly_month,
+            "monthly_state_gmv",
+            "PY_SEGMENT_GMV_COMPARISON_V1",
+            "State GMV change divided by total state GMV change, multiplied by 100.",
+            entity=state,
+            comparison_period=previous_month
+        )
+
+    return registry
 
 def generate_deterministic_narrative(facts):
     """

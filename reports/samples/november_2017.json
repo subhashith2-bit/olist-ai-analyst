@@ -1,0 +1,804 @@
+{
+    "as_of": "2017-11",
+    "monthly_facts": {
+        "kpi_snapshot": {
+            "as_of": "2017-11",
+            "current": {
+                "orders": 7544,
+                "delivered_orders": 7289,
+                "gmv": 1153364.1999999976,
+                "aov": 158.23352997667686,
+                "new_customers": 7304,
+                "returning_customer_orders": 132,
+                "cancellation_rate": 0.004904559915164369,
+                "late_rate": 0.12403951701427003,
+                "average_review_score": 3.9108288770053474
+            },
+            "comparisons": {
+                "previous_month": {
+                    "orders": {
+                        "baseline": 4631,
+                        "change": 2913,
+                        "change_pct": 62.90218095443748
+                    },
+                    "delivered_orders": {
+                        "baseline": 4478,
+                        "change": 2811,
+                        "change_pct": 62.77355962483252
+                    },
+                    "gmv": {
+                        "baseline": 751117.0100000001,
+                        "change": 402247.1899999975,
+                        "change_pct": 53.55319938766896
+                    },
+                    "aov": {
+                        "baseline": 167.7349285395266,
+                        "change": -9.501398562849744,
+                        "change_pct": -5.664531916863545
+                    },
+                    "new_customers": {
+                        "baseline": 4470,
+                        "change": 2834,
+                        "change_pct": 63.40044742729306
+                    },
+                    "returning_customer_orders": {
+                        "baseline": 96,
+                        "change": 36,
+                        "change_pct": 37.5
+                    },
+                    "cancellation_rate": {
+                        "baseline": 0.0056143381559058516,
+                        "change_percentage_points": -0.07097782407414827
+                    },
+                    "late_rate": {
+                        "baseline": 0.041759714158106295,
+                        "change_percentage_points": 8.227980285616374
+                    },
+                    "average_review_score": {
+                        "baseline": 4.124537339429566,
+                        "change_points": -0.21370846242421893
+                    }
+                },
+                "same_month_last_year": {
+                    "orders": {
+                        "baseline": 0,
+                        "change": 7544,
+                        "change_pct": null
+                    },
+                    "delivered_orders": {
+                        "baseline": 0,
+                        "change": 7289,
+                        "change_pct": null
+                    },
+                    "gmv": {
+                        "baseline": 0.0,
+                        "change": 1153364.1999999976,
+                        "change_pct": null
+                    },
+                    "aov": {
+                        "baseline": null,
+                        "change": null,
+                        "change_pct": null
+                    },
+                    "new_customers": {
+                        "baseline": 0,
+                        "change": 7304,
+                        "change_pct": null
+                    },
+                    "returning_customer_orders": {
+                        "baseline": 0,
+                        "change": 132,
+                        "change_pct": null
+                    },
+                    "cancellation_rate": {
+                        "baseline": 0.0,
+                        "change_percentage_points": 0.4904559915164369
+                    },
+                    "late_rate": {
+                        "baseline": null,
+                        "change_percentage_points": null
+                    },
+                    "average_review_score": {
+                        "baseline": null,
+                        "change_points": null
+                    }
+                },
+                "trailing_3_month_average": {
+                    "orders": {
+                        "baseline": 4415.666666666667,
+                        "change": 3128.333333333333,
+                        "change_pct": 70.84622933494374
+                    },
+                    "delivered_orders": {
+                        "baseline": 4273.666666666667,
+                        "change": 3015.333333333333,
+                        "change_pct": 70.55611886748302
+                    },
+                    "gmv": {
+                        "baseline": 699342.2866666676,
+                        "change": 454021.91333333007,
+                        "change_pct": 64.92127274290418
+                    },
+                    "aov": {
+                        "baseline": 163.56519451217483,
+                        "change": -5.331664535497964,
+                        "change_pct": -3.2596571363482263
+                    },
+                    "new_customers": {
+                        "baseline": 4261.333333333333,
+                        "change": 3042.666666666667,
+                        "change_pct": 71.40175219023781
+                    },
+                    "returning_customer_orders": {
+                        "baseline": 81.33333333333333,
+                        "change": 50.66666666666667,
+                        "change_pct": 62.29508196721313
+                    },
+                    "cancellation_rate": {
+                        "baseline": 0.00550530293262808,
+                        "change_percentage_points": -0.0600743017463711
+                    },
+                    "late_rate": {
+                        "baseline": 0.03823708280447331,
+                        "change_percentage_points": 8.580243420979672
+                    },
+                    "average_review_score": {
+                        "baseline": 4.183270503969869,
+                        "change_points": -0.27244162696452134
+                    }
+                }
+            },
+            "trailing_months_used": [
+                "2017-08",
+                "2017-09",
+                "2017-10"
+            ],
+            "volume_aov_decomposition": {
+                "volume_effect": 458148.67,
+                "aov_effect": -55901.48,
+                "actual_gmv_change": 402247.19,
+                "decomposed_gmv_change": 402247.19,
+                "reconciliation_difference": 0.0
+            },
+            "low_volume": false,
+            "is_partial_month": false
+        },
+        "comparison_month": "2017-10",
+        "category_contributors": [
+            {
+                "category": "cama_mesa_banho",
+                "gmv_previous": 55209.899999999994,
+                "gmv_current": 104963.58000000009,
+                "gmv_change": 49753.680000000095,
+                "contribution_pct": 12.368931651206825
+            },
+            {
+                "category": "beleza_saude",
+                "gmv_previous": 47414.28999999999,
+                "gmv_current": 88629.8,
+                "gmv_change": 41215.51000000001,
+                "contribution_pct": 10.24631396430637
+            },
+            {
+                "category": "moveis_decoracao",
+                "gmv_previous": 37464.13,
+                "gmv_current": 76687.92000000019,
+                "gmv_change": 39223.79000000019,
+                "contribution_pct": 9.751165694905204
+            },
+            {
+                "category": "brinquedos",
+                "gmv_previous": 38266.60999999997,
+                "gmv_current": 71922.78999999989,
+                "gmv_change": 33656.17999999992,
+                "contribution_pct": 8.367039183045604
+            },
+            {
+                "category": "relogios_presentes",
+                "gmv_previous": 69770.93999999992,
+                "gmv_current": 103135.29999999997,
+                "gmv_change": 33364.36000000006,
+                "contribution_pct": 8.294491752695658
+            }
+        ],
+        "state_contributors": [
+            {
+                "state": "SP",
+                "gmv_previous": 249900.7999999996,
+                "gmv_current": 401000.87000000034,
+                "gmv_change": 151100.07000000073,
+                "contribution_pct": 37.563983977116266
+            },
+            {
+                "state": "RJ",
+                "gmv_previous": 110577.95999999983,
+                "gmv_current": 172197.8200000001,
+                "gmv_change": 61619.86000000026,
+                "contribution_pct": 15.318903781528004
+            },
+            {
+                "state": "MG",
+                "gmv_previous": 93049.16999999993,
+                "gmv_current": 154129.37999999992,
+                "gmv_change": 61080.20999999999,
+                "contribution_pct": 15.184744982307985
+            },
+            {
+                "state": "RS",
+                "gmv_previous": 43173.06999999997,
+                "gmv_current": 67262.7299999999,
+                "gmv_change": 24089.659999999923,
+                "contribution_pct": 5.988770238519224
+            },
+            {
+                "state": "SC",
+                "gmv_previous": 24773.759999999995,
+                "gmv_current": 44267.71999999993,
+                "gmv_change": 19493.959999999934,
+                "contribution_pct": 4.846263811066
+            }
+        ],
+        "category_total_gmv_change": 402247.19000000024,
+        "state_total_gmv_change": 402247.19000000076,
+        "category_state_reconcile": true,
+        "data_notes": {
+            "low_volume": false,
+            "partial_month": false,
+            "trailing_months_used": [
+                "2017-08",
+                "2017-09",
+                "2017-10"
+            ]
+        }
+    },
+    "anomaly": {
+        "month": "2017-11-01 00:00:00",
+        "gmv": 1153364.1999999976,
+        "historical_median": 606341.8800000024,
+        "robust_zscore": 5.475158147955764,
+        "is_anomaly": true,
+        "baseline_months": [
+            "2017-05",
+            "2017-06",
+            "2017-07",
+            "2017-08",
+            "2017-09",
+            "2017-10"
+        ],
+        "baseline_start": "2017-05",
+        "baseline_end": "2017-10",
+        "baseline_window": 6,
+        "anomaly_threshold": 3.5
+    },
+    "anomaly_metadata": {
+        "baseline_months": [
+            "2017-05",
+            "2017-06",
+            "2017-07",
+            "2017-08",
+            "2017-09",
+            "2017-10"
+        ],
+        "baseline_start": "2017-05",
+        "baseline_end": "2017-10",
+        "baseline_window": 6,
+        "anomaly_threshold": 3.5
+    },
+    "anomaly_facts": {
+        "anomaly_month": "2017-11",
+        "comparison_period": "2017-10",
+        "gmv": 1153364.2,
+        "historical_median": 606341.88,
+        "robust_zscore": 5.48,
+        "anomaly_metadata": {
+            "baseline_months": [
+                "2017-05",
+                "2017-06",
+                "2017-07",
+                "2017-08",
+                "2017-09",
+                "2017-10"
+            ],
+            "baseline_start": "2017-05",
+            "baseline_end": "2017-10",
+            "baseline_window": 6,
+            "anomaly_threshold": 3.5
+        },
+        "top_categories": [
+            {
+                "name": "cama_mesa_banho",
+                "gmv_change": 49753.68,
+                "contribution_pct": 12.37
+            },
+            {
+                "name": "beleza_saude",
+                "gmv_change": 41215.51,
+                "contribution_pct": 10.25
+            },
+            {
+                "name": "moveis_decoracao",
+                "gmv_change": 39223.79,
+                "contribution_pct": 9.75
+            },
+            {
+                "name": "brinquedos",
+                "gmv_change": 33656.18,
+                "contribution_pct": 8.37
+            },
+            {
+                "name": "relogios_presentes",
+                "gmv_change": 33364.36,
+                "contribution_pct": 8.29
+            }
+        ],
+        "top_states": [
+            {
+                "name": "SP",
+                "gmv_change": 151100.07,
+                "contribution_pct": 37.56
+            },
+            {
+                "name": "RJ",
+                "gmv_change": 61619.86,
+                "contribution_pct": 15.32
+            },
+            {
+                "name": "MG",
+                "gmv_change": 61080.21,
+                "contribution_pct": 15.18
+            },
+            {
+                "name": "RS",
+                "gmv_change": 24089.66,
+                "contribution_pct": 5.99
+            },
+            {
+                "name": "SC",
+                "gmv_change": 19493.96,
+                "contribution_pct": 4.85
+            }
+        ]
+    },
+    "fact_registry": [
+        {
+            "fact_id": "GMV_001",
+            "name": "delivered_gmv",
+            "value": 1153364.2,
+            "unit": "BRL",
+            "period": "2017-11",
+            "comparison_period": null,
+            "entity": null,
+            "source_table": "monthly_kpis",
+            "source_query_id": "Q_MONTHLY_KPI_GMV",
+            "calculation": "Delivered GMV grouped by purchase month.",
+            "provenance": {
+                "type": "sql",
+                "source_file": "src/build_analytics.py",
+                "source_table": "monthly_kpis",
+                "description": "Monthly delivered GMV calculated by summing fact_orders.gmv, grouped by order purchase month.",
+                "sql_logic": "\n            SUM(f.gmv)\n            FROM fact_orders f\n            GROUP BY DATE_TRUNC(\n                'month', f.order_purchase_timestamp\n            )\n        "
+            }
+        },
+        {
+            "fact_id": "ANOMALY_001",
+            "name": "historical_median",
+            "value": 606341.88,
+            "unit": "BRL",
+            "period": "2017-11",
+            "comparison_period": null,
+            "entity": null,
+            "source_table": "monthly_kpis",
+            "source_query_id": "PY_ROBUST_ANOMALY_V1",
+            "calculation": "Median of the six preceding eligible monthly GMV values.",
+            "provenance": {
+                "type": "python",
+                "source_file": "report/anomalies.py",
+                "function": "calculate_robust_zscore",
+                "description": "Calculates the robust z-score using the historical median and median absolute deviation (MAD).",
+                "formula": "0.6745 * (current_value - median) / MAD"
+            }
+        },
+        {
+            "fact_id": "ANOMALY_002",
+            "name": "robust_zscore",
+            "value": 5.48,
+            "unit": "score",
+            "period": "2017-11",
+            "comparison_period": null,
+            "entity": null,
+            "source_table": "monthly_kpis",
+            "source_query_id": "PY_ROBUST_ANOMALY_V1",
+            "calculation": "0.6745 multiplied by the difference from historical median, divided by MAD.",
+            "provenance": {
+                "type": "python",
+                "source_file": "report/anomalies.py",
+                "function": "calculate_robust_zscore",
+                "description": "Calculates the robust z-score using the historical median and median absolute deviation (MAD).",
+                "formula": "0.6745 * (current_value - median) / MAD"
+            }
+        },
+        {
+            "fact_id": "CATEGORY_001",
+            "name": "category_gmv_change",
+            "value": 49753.68,
+            "unit": "BRL",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "cama_mesa_banho",
+            "source_table": "monthly_category_gmv",
+            "source_query_id": "Q_MONTHLY_CATEGORY_GMV",
+            "calculation": "Current-month category GMV minus previous-month category GMV.",
+            "provenance": {
+                "type": "sql",
+                "source_file": "src/build_analytics.py",
+                "source_table": "monthly_category_gmv",
+                "description": "Monthly delivered category GMV calculated from item price plus freight value.",
+                "sql_logic": "\n            SUM(i.price + i.freight_value)\n            FROM clean_order_items i\n            INNER JOIN fact_orders f\n                ON i.order_id = f.order_id\n            WHERE f.order_status = 'delivered'\n            GROUP BY month, category\n        "
+            }
+        },
+        {
+            "fact_id": "CATEGORY_PCT_001",
+            "name": "category_share_of_total_gmv_change",
+            "value": 12.37,
+            "unit": "percent",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "cama_mesa_banho",
+            "source_table": "monthly_category_gmv",
+            "source_query_id": "PY_SEGMENT_GMV_COMPARISON_V1",
+            "calculation": "Category GMV change divided by total category GMV change, multiplied by 100.",
+            "provenance": {
+                "type": "python",
+                "source_file": "report/anomalies.py",
+                "function": "compare_segment_gmv",
+                "description": "Calculates segment GMV change and its share of total segment GMV change.",
+                "formula": "gmv_change = current_gmv - previous_gmv; contribution_pct = gmv_change / total_change * 100"
+            }
+        },
+        {
+            "fact_id": "CATEGORY_002",
+            "name": "category_gmv_change",
+            "value": 41215.51,
+            "unit": "BRL",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "beleza_saude",
+            "source_table": "monthly_category_gmv",
+            "source_query_id": "Q_MONTHLY_CATEGORY_GMV",
+            "calculation": "Current-month category GMV minus previous-month category GMV.",
+            "provenance": {
+                "type": "sql",
+                "source_file": "src/build_analytics.py",
+                "source_table": "monthly_category_gmv",
+                "description": "Monthly delivered category GMV calculated from item price plus freight value.",
+                "sql_logic": "\n            SUM(i.price + i.freight_value)\n            FROM clean_order_items i\n            INNER JOIN fact_orders f\n                ON i.order_id = f.order_id\n            WHERE f.order_status = 'delivered'\n            GROUP BY month, category\n        "
+            }
+        },
+        {
+            "fact_id": "CATEGORY_PCT_002",
+            "name": "category_share_of_total_gmv_change",
+            "value": 10.25,
+            "unit": "percent",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "beleza_saude",
+            "source_table": "monthly_category_gmv",
+            "source_query_id": "PY_SEGMENT_GMV_COMPARISON_V1",
+            "calculation": "Category GMV change divided by total category GMV change, multiplied by 100.",
+            "provenance": {
+                "type": "python",
+                "source_file": "report/anomalies.py",
+                "function": "compare_segment_gmv",
+                "description": "Calculates segment GMV change and its share of total segment GMV change.",
+                "formula": "gmv_change = current_gmv - previous_gmv; contribution_pct = gmv_change / total_change * 100"
+            }
+        },
+        {
+            "fact_id": "CATEGORY_003",
+            "name": "category_gmv_change",
+            "value": 39223.79,
+            "unit": "BRL",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "moveis_decoracao",
+            "source_table": "monthly_category_gmv",
+            "source_query_id": "Q_MONTHLY_CATEGORY_GMV",
+            "calculation": "Current-month category GMV minus previous-month category GMV.",
+            "provenance": {
+                "type": "sql",
+                "source_file": "src/build_analytics.py",
+                "source_table": "monthly_category_gmv",
+                "description": "Monthly delivered category GMV calculated from item price plus freight value.",
+                "sql_logic": "\n            SUM(i.price + i.freight_value)\n            FROM clean_order_items i\n            INNER JOIN fact_orders f\n                ON i.order_id = f.order_id\n            WHERE f.order_status = 'delivered'\n            GROUP BY month, category\n        "
+            }
+        },
+        {
+            "fact_id": "CATEGORY_PCT_003",
+            "name": "category_share_of_total_gmv_change",
+            "value": 9.75,
+            "unit": "percent",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "moveis_decoracao",
+            "source_table": "monthly_category_gmv",
+            "source_query_id": "PY_SEGMENT_GMV_COMPARISON_V1",
+            "calculation": "Category GMV change divided by total category GMV change, multiplied by 100.",
+            "provenance": {
+                "type": "python",
+                "source_file": "report/anomalies.py",
+                "function": "compare_segment_gmv",
+                "description": "Calculates segment GMV change and its share of total segment GMV change.",
+                "formula": "gmv_change = current_gmv - previous_gmv; contribution_pct = gmv_change / total_change * 100"
+            }
+        },
+        {
+            "fact_id": "CATEGORY_004",
+            "name": "category_gmv_change",
+            "value": 33656.18,
+            "unit": "BRL",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "brinquedos",
+            "source_table": "monthly_category_gmv",
+            "source_query_id": "Q_MONTHLY_CATEGORY_GMV",
+            "calculation": "Current-month category GMV minus previous-month category GMV.",
+            "provenance": {
+                "type": "sql",
+                "source_file": "src/build_analytics.py",
+                "source_table": "monthly_category_gmv",
+                "description": "Monthly delivered category GMV calculated from item price plus freight value.",
+                "sql_logic": "\n            SUM(i.price + i.freight_value)\n            FROM clean_order_items i\n            INNER JOIN fact_orders f\n                ON i.order_id = f.order_id\n            WHERE f.order_status = 'delivered'\n            GROUP BY month, category\n        "
+            }
+        },
+        {
+            "fact_id": "CATEGORY_PCT_004",
+            "name": "category_share_of_total_gmv_change",
+            "value": 8.37,
+            "unit": "percent",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "brinquedos",
+            "source_table": "monthly_category_gmv",
+            "source_query_id": "PY_SEGMENT_GMV_COMPARISON_V1",
+            "calculation": "Category GMV change divided by total category GMV change, multiplied by 100.",
+            "provenance": {
+                "type": "python",
+                "source_file": "report/anomalies.py",
+                "function": "compare_segment_gmv",
+                "description": "Calculates segment GMV change and its share of total segment GMV change.",
+                "formula": "gmv_change = current_gmv - previous_gmv; contribution_pct = gmv_change / total_change * 100"
+            }
+        },
+        {
+            "fact_id": "CATEGORY_005",
+            "name": "category_gmv_change",
+            "value": 33364.36,
+            "unit": "BRL",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "relogios_presentes",
+            "source_table": "monthly_category_gmv",
+            "source_query_id": "Q_MONTHLY_CATEGORY_GMV",
+            "calculation": "Current-month category GMV minus previous-month category GMV.",
+            "provenance": {
+                "type": "sql",
+                "source_file": "src/build_analytics.py",
+                "source_table": "monthly_category_gmv",
+                "description": "Monthly delivered category GMV calculated from item price plus freight value.",
+                "sql_logic": "\n            SUM(i.price + i.freight_value)\n            FROM clean_order_items i\n            INNER JOIN fact_orders f\n                ON i.order_id = f.order_id\n            WHERE f.order_status = 'delivered'\n            GROUP BY month, category\n        "
+            }
+        },
+        {
+            "fact_id": "CATEGORY_PCT_005",
+            "name": "category_share_of_total_gmv_change",
+            "value": 8.29,
+            "unit": "percent",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "relogios_presentes",
+            "source_table": "monthly_category_gmv",
+            "source_query_id": "PY_SEGMENT_GMV_COMPARISON_V1",
+            "calculation": "Category GMV change divided by total category GMV change, multiplied by 100.",
+            "provenance": {
+                "type": "python",
+                "source_file": "report/anomalies.py",
+                "function": "compare_segment_gmv",
+                "description": "Calculates segment GMV change and its share of total segment GMV change.",
+                "formula": "gmv_change = current_gmv - previous_gmv; contribution_pct = gmv_change / total_change * 100"
+            }
+        },
+        {
+            "fact_id": "STATE_001",
+            "name": "state_gmv_change",
+            "value": 151100.07,
+            "unit": "BRL",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "SP",
+            "source_table": "monthly_state_gmv",
+            "source_query_id": "Q_MONTHLY_STATE_GMV",
+            "calculation": "Current-month state GMV minus previous-month state GMV.",
+            "provenance": {
+                "type": "sql",
+                "source_file": "src/build_analytics.py",
+                "source_table": "monthly_state_gmv",
+                "description": "Monthly delivered state GMV calculated by summing fact_orders.gmv.",
+                "sql_logic": "\n            SUM(gmv)\n            FROM fact_orders\n            WHERE order_status = 'delivered'\n            GROUP BY month, customer_state\n        "
+            }
+        },
+        {
+            "fact_id": "STATE_PCT_001",
+            "name": "state_share_of_total_gmv_change",
+            "value": 37.56,
+            "unit": "percent",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "SP",
+            "source_table": "monthly_state_gmv",
+            "source_query_id": "PY_SEGMENT_GMV_COMPARISON_V1",
+            "calculation": "State GMV change divided by total state GMV change, multiplied by 100.",
+            "provenance": {
+                "type": "python",
+                "source_file": "report/anomalies.py",
+                "function": "compare_segment_gmv",
+                "description": "Calculates segment GMV change and its share of total segment GMV change.",
+                "formula": "gmv_change = current_gmv - previous_gmv; contribution_pct = gmv_change / total_change * 100"
+            }
+        },
+        {
+            "fact_id": "STATE_002",
+            "name": "state_gmv_change",
+            "value": 61619.86,
+            "unit": "BRL",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "RJ",
+            "source_table": "monthly_state_gmv",
+            "source_query_id": "Q_MONTHLY_STATE_GMV",
+            "calculation": "Current-month state GMV minus previous-month state GMV.",
+            "provenance": {
+                "type": "sql",
+                "source_file": "src/build_analytics.py",
+                "source_table": "monthly_state_gmv",
+                "description": "Monthly delivered state GMV calculated by summing fact_orders.gmv.",
+                "sql_logic": "\n            SUM(gmv)\n            FROM fact_orders\n            WHERE order_status = 'delivered'\n            GROUP BY month, customer_state\n        "
+            }
+        },
+        {
+            "fact_id": "STATE_PCT_002",
+            "name": "state_share_of_total_gmv_change",
+            "value": 15.32,
+            "unit": "percent",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "RJ",
+            "source_table": "monthly_state_gmv",
+            "source_query_id": "PY_SEGMENT_GMV_COMPARISON_V1",
+            "calculation": "State GMV change divided by total state GMV change, multiplied by 100.",
+            "provenance": {
+                "type": "python",
+                "source_file": "report/anomalies.py",
+                "function": "compare_segment_gmv",
+                "description": "Calculates segment GMV change and its share of total segment GMV change.",
+                "formula": "gmv_change = current_gmv - previous_gmv; contribution_pct = gmv_change / total_change * 100"
+            }
+        },
+        {
+            "fact_id": "STATE_003",
+            "name": "state_gmv_change",
+            "value": 61080.21,
+            "unit": "BRL",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "MG",
+            "source_table": "monthly_state_gmv",
+            "source_query_id": "Q_MONTHLY_STATE_GMV",
+            "calculation": "Current-month state GMV minus previous-month state GMV.",
+            "provenance": {
+                "type": "sql",
+                "source_file": "src/build_analytics.py",
+                "source_table": "monthly_state_gmv",
+                "description": "Monthly delivered state GMV calculated by summing fact_orders.gmv.",
+                "sql_logic": "\n            SUM(gmv)\n            FROM fact_orders\n            WHERE order_status = 'delivered'\n            GROUP BY month, customer_state\n        "
+            }
+        },
+        {
+            "fact_id": "STATE_PCT_003",
+            "name": "state_share_of_total_gmv_change",
+            "value": 15.18,
+            "unit": "percent",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "MG",
+            "source_table": "monthly_state_gmv",
+            "source_query_id": "PY_SEGMENT_GMV_COMPARISON_V1",
+            "calculation": "State GMV change divided by total state GMV change, multiplied by 100.",
+            "provenance": {
+                "type": "python",
+                "source_file": "report/anomalies.py",
+                "function": "compare_segment_gmv",
+                "description": "Calculates segment GMV change and its share of total segment GMV change.",
+                "formula": "gmv_change = current_gmv - previous_gmv; contribution_pct = gmv_change / total_change * 100"
+            }
+        },
+        {
+            "fact_id": "STATE_004",
+            "name": "state_gmv_change",
+            "value": 24089.66,
+            "unit": "BRL",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "RS",
+            "source_table": "monthly_state_gmv",
+            "source_query_id": "Q_MONTHLY_STATE_GMV",
+            "calculation": "Current-month state GMV minus previous-month state GMV.",
+            "provenance": {
+                "type": "sql",
+                "source_file": "src/build_analytics.py",
+                "source_table": "monthly_state_gmv",
+                "description": "Monthly delivered state GMV calculated by summing fact_orders.gmv.",
+                "sql_logic": "\n            SUM(gmv)\n            FROM fact_orders\n            WHERE order_status = 'delivered'\n            GROUP BY month, customer_state\n        "
+            }
+        },
+        {
+            "fact_id": "STATE_PCT_004",
+            "name": "state_share_of_total_gmv_change",
+            "value": 5.99,
+            "unit": "percent",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "RS",
+            "source_table": "monthly_state_gmv",
+            "source_query_id": "PY_SEGMENT_GMV_COMPARISON_V1",
+            "calculation": "State GMV change divided by total state GMV change, multiplied by 100.",
+            "provenance": {
+                "type": "python",
+                "source_file": "report/anomalies.py",
+                "function": "compare_segment_gmv",
+                "description": "Calculates segment GMV change and its share of total segment GMV change.",
+                "formula": "gmv_change = current_gmv - previous_gmv; contribution_pct = gmv_change / total_change * 100"
+            }
+        },
+        {
+            "fact_id": "STATE_005",
+            "name": "state_gmv_change",
+            "value": 19493.96,
+            "unit": "BRL",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "SC",
+            "source_table": "monthly_state_gmv",
+            "source_query_id": "Q_MONTHLY_STATE_GMV",
+            "calculation": "Current-month state GMV minus previous-month state GMV.",
+            "provenance": {
+                "type": "sql",
+                "source_file": "src/build_analytics.py",
+                "source_table": "monthly_state_gmv",
+                "description": "Monthly delivered state GMV calculated by summing fact_orders.gmv.",
+                "sql_logic": "\n            SUM(gmv)\n            FROM fact_orders\n            WHERE order_status = 'delivered'\n            GROUP BY month, customer_state\n        "
+            }
+        },
+        {
+            "fact_id": "STATE_PCT_005",
+            "name": "state_share_of_total_gmv_change",
+            "value": 4.85,
+            "unit": "percent",
+            "period": "2017-11",
+            "comparison_period": "2017-10",
+            "entity": "SC",
+            "source_table": "monthly_state_gmv",
+            "source_query_id": "PY_SEGMENT_GMV_COMPARISON_V1",
+            "calculation": "State GMV change divided by total state GMV change, multiplied by 100.",
+            "provenance": {
+                "type": "python",
+                "source_file": "report/anomalies.py",
+                "function": "compare_segment_gmv",
+                "description": "Calculates segment GMV change and its share of total segment GMV change.",
+                "formula": "gmv_change = current_gmv - previous_gmv; contribution_pct = gmv_change / total_change * 100"
+            }
+        }
+    ],
+    "anomaly_narrative": "**1. Performance Overview**\nFor November 2017, delivered GMV was R$ 1.153.364,20, compared to a historical median of R$ 606.341,88.\n\n**2. Anomaly Detection**\nThe robust z-score for the anomaly month is 5.48, evaluated against a baseline start month of 2017-05, a baseline end month of 2017-10, 6 historical months, and an anomaly threshold of 3.5.\n\n**3. Category Contributions**\nWhen comparing against the comparison period of 2017-10, the largest positive category contributor is cama_mesa_banho, with a category delivered GMV change share of total delivered GMv change of 12.37%. Additional category shares of total delivered GMV change are: beleza_saude at 10.25%, moveis_decoracao at 9.75%, brinquedos at 8.37%, and relogios_presentes at 8.29%.\n\n**4. Geographic Contributions**\nWhen comparing against the comparison period of 2017-10, state shares of total delivered GMV change are as follows: SP accounts for 37.56%, RJ accounts for 15.32%, MG accounts for 15.18%, RS accounts for 5.99%, and SC accounts for 4.85%.\n\n**5. Business Interpretation**\nObserved facts: delivered GMV reached R$ 1.153.364,20, exceeding the historical median of R$ 606.341,88 with a robust z-score of 5.48. The largest positive category contributor was cama_mesa_banho, and the largest positive state contributor was SP. The underlying cause of the performance is unknown. No hypotheses are established from the available verified facts.",
+    "narrative": "# Monthly Business Performance Report — 2017-11\n\n## 1. Executive Overview\n\n- Total orders: **7,544**\n- Delivered orders: **7,289**\n- Delivered GMV: **R$ 1.153.364,20**\n- Average order value: **R$ 158,23**\n\n## 2. Monthly KPI Scorecard\n\n| KPI | Current | Previous month | MoM change | Same month last year | YoY change | Trailing average |\n|---|---:|---:|---:|---:|---:|---:|\n| Total orders | 7,544 | 4,631 | 2,913 (+62.90%) | 0 | 7,544 | 4,415.67 |\n| Delivered orders | 7,289 | 4,478 | 2,811 (+62.77%) | 0 | 7,289 | 4,273.67 |\n| Delivered GMV | R$ 1.153.364,20 | R$ 751.117,01 | R$ 402.247,19 (+53.55%) | R$ 0,00 | R$ 1.153.364,20 | R$ 699.342,29 |\n| Average order value | R$ 158,23 | R$ 167,73 | -R$ 9,50 (-5.66%) | N/A | N/A | R$ 163,57 |\n| New customers | 7,304 | 4,470 | 2,834 (+63.40%) | 0 | 7,304 | 4,261.33 |\n| Returning customer orders | 132 | 96 | 36 (+37.50%) | 0 | 132 | 81.33 |\n| Cancellation rate | 0.49% | 0.56% | -0.07 pp | 0.00% | +0.49 pp | 0.55% |\n| Late delivery rate | 12.40% | 4.18% | +8.23 pp | N/A | N/A | 3.82% |\n| Average review score | 3.91/5 | 4.12/5 | -0.21 points | N/A | N/A | 4.18/5 |\n\nThe trailing average uses the eligible months listed in the data notes. It is an arithmetic average of monthly values, not a pooled rate.\n\n## 3. Delivered GMV Change Decomposition\n\n- Volume effect: **R$ 458.148,67**\n- AOV effect: **-R$ 55.901,48**\n- Actual GMV change: **R$ 402.247,19**\n- Reconciliation difference: **R$ 0,00**\n\nThe decomposition separates the delivered GMV change into order-volume and average-order-value effects.\n\n## 4. Category Performance\n\nTop category contributors to the GMV increase:\n\n| Category | GMV change | Share of total change |\n|---|---:|---:|\n| cama_mesa_banho | R$ 49.753,68 | 12.37% |\n| beleza_saude | R$ 41.215,51 | 10.25% |\n| moveis_decoracao | R$ 39.223,79 | 9.75% |\n| brinquedos | R$ 33.656,18 | 8.37% |\n| relogios_presentes | R$ 33.364,36 | 8.29% |\n\n## 5. Geographic Performance\n\nTop state contributors to the GMV increase:\n\n| State | GMV change | Share of total change |\n|---|---:|---:|\n| SP | R$ 151.100,07 | 37.56% |\n| RJ | R$ 61.619,86 | 15.32% |\n| MG | R$ 61.080,21 | 15.18% |\n| RS | R$ 24.089,66 | 5.99% |\n| SC | R$ 19.493,96 | 4.85% |\n\n## 6. Segment Reconciliation\n\nCategory-level and state-level GMV changes reconcile with each other within the 0.01 R$ tolerance.\n\n## 7. Anomaly Detection\n\n**Anomaly detected for 2017-11.**\n\n- Delivered GMV: R$ 1.153.364,20\n- Historical median: R$ 606.341,88\n- Robust Z-score: 5.48\n- Baseline window: 2017-05 to 2017-10\n- Baseline months: 6\n- Detection threshold: 3.5\n\n### Anomaly Interpretation\n\n**1. Performance Overview**\nFor November 2017, delivered GMV was R$ 1.153.364,20, compared to a historical median of R$ 606.341,88.\n\n**2. Anomaly Detection**\nThe robust z-score for the anomaly month is 5.48, evaluated against a baseline start month of 2017-05, a baseline end month of 2017-10, 6 historical months, and an anomaly threshold of 3.5.\n\n**3. Category Contributions**\nWhen comparing against the comparison period of 2017-10, the largest positive category contributor is cama_mesa_banho, with a category delivered GMV change share of total delivered GMv change of 12.37%. Additional category shares of total delivered GMV change are: beleza_saude at 10.25%, moveis_decoracao at 9.75%, brinquedos at 8.37%, and relogios_presentes at 8.29%.\n\n**4. Geographic Contributions**\nWhen comparing against the comparison period of 2017-10, state shares of total delivered GMV change are as follows: SP accounts for 37.56%, RJ accounts for 15.32%, MG accounts for 15.18%, RS accounts for 5.99%, and SC accounts for 4.85%.\n\n**5. Business Interpretation**\nObserved facts: delivered GMV reached R$ 1.153.364,20, exceeding the historical median of R$ 606.341,88 with a robust z-score of 5.48. The largest positive category contributor was cama_mesa_banho, and the largest positive state contributor was SP. The underlying cause of the performance is unknown. No hypotheses are established from the available verified facts.\n\n## 8. Data Notes\n\n- Reporting month: 2017-11\n- Low-volume month: False\n- Partial month: False\n- Eligible trailing months: 2017-08, 2017-09, 2017-10\n- Returning customer orders represent orders placed after a customer's first recorded order; they are not a count of distinct returning customers.\n- GMV represents delivered order item value plus freight.\n\n---\n*Generated automatically from the Olist analytics serving database.*",
+    "narrative_source": "gemini"
+}

@@ -32,8 +32,9 @@ def normalize_number(value):
 
 
 
+
 def verify_narrative_numbers(narrative, facts):
-    """Check numerical claims against verified facts."""
+    """Check numerical claims and duplicate currency amounts."""
 
     allowed_numbers = set()
 
@@ -44,6 +45,13 @@ def verify_narrative_numbers(narrative, facts):
     add_number(facts["historical_median"])
     add_number(facts["robust_zscore"])
 
+    # Allow verified anomaly metadata values in the narrative.
+    anomaly_metadata = facts.get("anomaly_metadata", {})
+
+    if anomaly_metadata:
+        add_number(anomaly_metadata["baseline_window"])
+        add_number(anomaly_metadata["anomaly_threshold"])
+
     for category in facts["top_categories"]:
         add_number(category["gmv_change"])
         add_number(category["contribution_pct"])
@@ -52,15 +60,14 @@ def verify_narrative_numbers(narrative, facts):
         add_number(state["gmv_change"])
         add_number(state["contribution_pct"])
 
-        # Remove ISO dates.
+    # Remove ISO dates.
     cleaned = re.sub(
         r"\b\d{4}-\d{2}(?:-\d{2})?\b",
         "",
         narrative
     )
 
-    # Remove numbered Markdown headings and list labels,
-    # including bold formatting such as **1. Heading**.
+    # Remove numbered Markdown headings and list labels.
     cleaned = re.sub(
         r"(?m)^\s*(?:#{1,6}\s*)?[*_`]*\s*\d+\.[*_`]*\s*",
         "",
@@ -77,7 +84,6 @@ def verify_narrative_numbers(narrative, facts):
 
     for match in matches:
 
-        # Ignore standalone four-digit years, including trailing punctuation.
         if re.fullmatch(r"\d{4}[,.]?", match):
             continue
 
@@ -89,7 +95,32 @@ def verify_narrative_numbers(narrative, facts):
         if value not in allowed_numbers:
             unsupported_numbers.append(match)
 
+    # Detect repeated currency amounts.
+    currency_matches = re.findall(
+        r"R\$\s*([-+]?\d[\d.,]*)",
+        narrative,
+        flags=re.IGNORECASE
+    )
+
+    normalized_currency = []
+
+    for match in currency_matches:
+        try:
+            normalized_currency.append(normalize_number(match))
+        except ValueError:
+            continue
+
+    seen = set()
+    duplicate_currency_values = []
+
+    for value in normalized_currency:
+        if value in seen:
+            duplicate_currency_values.append(value)
+        else:
+            seen.add(value)
+
     return {
         "passed": len(unsupported_numbers) == 0,
-        "unsupported_numbers": unsupported_numbers
+        "unsupported_numbers": unsupported_numbers,
+        "duplicate_currency_values": duplicate_currency_values
     }

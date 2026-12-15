@@ -1,0 +1,255 @@
+{
+    "as_of": "2018-09",
+    "monthly_facts": {
+        "kpi_snapshot": {
+            "as_of": "2018-09",
+            "current": {
+                "orders": 16,
+                "delivered_orders": 0,
+                "gmv": 0.0,
+                "aov": null,
+                "new_customers": 5,
+                "returning_customer_orders": 11,
+                "cancellation_rate": 0.9375,
+                "late_rate": null,
+                "average_review_score": 1.8
+            },
+            "comparisons": {
+                "previous_month": {
+                    "orders": {
+                        "baseline": 6512,
+                        "change": -6496,
+                        "change_pct": -99.75429975429975
+                    },
+                    "delivered_orders": {
+                        "baseline": 6351,
+                        "change": -6351,
+                        "change_pct": -100.0
+                    },
+                    "gmv": {
+                        "baseline": 985491.6399999998,
+                        "change": -985491.6399999998,
+                        "change_pct": -100.0
+                    },
+                    "aov": {
+                        "baseline": 155.17109746496612,
+                        "change": null,
+                        "change_pct": null
+                    },
+                    "new_customers": {
+                        "baseline": 6271,
+                        "change": -6266,
+                        "change_pct": -99.92026789985648
+                    },
+                    "returning_customer_orders": {
+                        "baseline": 196,
+                        "change": -185,
+                        "change_pct": -94.38775510204081
+                    },
+                    "cancellation_rate": {
+                        "baseline": 0.012899262899262898,
+                        "change_percentage_points": 92.46007371007371
+                    },
+                    "late_rate": {
+                        "baseline": 0.061880018894662256,
+                        "change_percentage_points": null
+                    },
+                    "average_review_score": {
+                        "baseline": 4.256206630686199,
+                        "change_points": -2.456206630686199
+                    }
+                },
+                "same_month_last_year": {
+                    "orders": {
+                        "baseline": 4285,
+                        "change": -4269,
+                        "change_pct": -99.62660443407233
+                    },
+                    "delivered_orders": {
+                        "baseline": 4150,
+                        "change": -4150,
+                        "change_pct": -100.0
+                    },
+                    "gmv": {
+                        "baseline": 701077.4899999988,
+                        "change": -701077.4899999988,
+                        "change_pct": -100.0
+                    },
+                    "aov": {
+                        "baseline": 168.93433493975874,
+                        "change": null,
+                        "change_pct": null
+                    },
+                    "new_customers": {
+                        "baseline": 4130,
+                        "change": -4125,
+                        "change_pct": -99.87893462469734
+                    },
+                    "returning_customer_orders": {
+                        "baseline": 83,
+                        "change": -72,
+                        "change_pct": -86.74698795180723
+                    },
+                    "cancellation_rate": {
+                        "baseline": 0.004667444574095682,
+                        "change_percentage_points": 93.28325554259042
+                    },
+                    "late_rate": {
+                        "baseline": 0.04385542168674699,
+                        "change_percentage_points": null
+                    },
+                    "average_review_score": {
+                        "baseline": 4.187838155728064,
+                        "change_points": -2.3878381557280646
+                    }
+                },
+                "trailing_3_month_average": {
+                    "orders": {
+                        "baseline": 6323.666666666667,
+                        "change": -6307.666666666667,
+                        "change_pct": -99.74698223604449
+                    },
+                    "delivered_orders": {
+                        "baseline": 6203.0,
+                        "change": -6203.0,
+                        "change_pct": -100.0
+                    },
+                    "gmv": {
+                        "baseline": 1008425.7366666654,
+                        "change": -1008425.7366666654,
+                        "change_pct": -100.0
+                    },
+                    "aov": {
+                        "baseline": 162.6584335205034,
+                        "change": null,
+                        "change_pct": null
+                    },
+                    "new_customers": {
+                        "baseline": 6094.0,
+                        "change": -6089.0,
+                        "change_pct": -99.91795208401707
+                    },
+                    "returning_customer_orders": {
+                        "baseline": 183.33333333333334,
+                        "change": -172.33333333333334,
+                        "change_pct": -94.0
+                    },
+                    "cancellation_rate": {
+                        "baseline": 0.007444745036324852,
+                        "change_percentage_points": 93.00552549636751
+                    },
+                    "late_rate": {
+                        "baseline": 0.03577172488700339,
+                        "change_percentage_points": null
+                    },
+                    "average_review_score": {
+                        "baseline": 4.265644075615765,
+                        "change_points": -2.4656440756157654
+                    }
+                }
+            },
+            "trailing_months_used": [
+                "2018-06",
+                "2018-07",
+                "2018-08"
+            ],
+            "volume_aov_decomposition": null,
+            "low_volume": true,
+            "is_partial_month": false
+        },
+        "comparison_month": "2018-08",
+        "category_contributors": [
+            {
+                "category": "beleza_saude",
+                "gmv_previous": 135644.5100000002,
+                "gmv_current": 0.0,
+                "gmv_change": -135644.5100000002,
+                "contribution_pct": 13.764146187987977
+            },
+            {
+                "category": "relogios_presentes",
+                "gmv_previous": 76810.83999999998,
+                "gmv_current": 0.0,
+                "gmv_change": -76810.83999999998,
+                "contribution_pct": 7.794164545119832
+            },
+            {
+                "category": "cama_mesa_banho",
+                "gmv_previous": 75008.31999999993,
+                "gmv_current": 0.0,
+                "gmv_change": -75008.31999999993,
+                "contribution_pct": 7.611258883941413
+            },
+            {
+                "category": "utilidades_domesticas",
+                "gmv_previous": 72559.81000000011,
+                "gmv_current": 0.0,
+                "gmv_change": -72559.81000000011,
+                "contribution_pct": 7.362803199426442
+            },
+            {
+                "category": "esporte_lazer",
+                "gmv_previous": 59670.45000000003,
+                "gmv_current": 0.0,
+                "gmv_change": -59670.45000000003,
+                "contribution_pct": 6.054891546314896
+            }
+        ],
+        "state_contributors": [
+            {
+                "state": "SP",
+                "gmv_previous": 443835.19999999955,
+                "gmv_current": 0.0,
+                "gmv_change": -443835.19999999955,
+                "contribution_pct": 45.036932023086436
+            },
+            {
+                "state": "MG",
+                "gmv_previous": 113569.86000000003,
+                "gmv_current": 0.0,
+                "gmv_change": -113569.86000000003,
+                "contribution_pct": 11.52418299560614
+            },
+            {
+                "state": "RJ",
+                "gmv_previous": 111210.90999999996,
+                "gmv_current": 0.0,
+                "gmv_change": -111210.90999999996,
+                "contribution_pct": 11.284815160887614
+            },
+            {
+                "state": "RS",
+                "gmv_previous": 51763.73000000001,
+                "gmv_current": 0.0,
+                "gmv_change": -51763.73000000001,
+                "contribution_pct": 5.252579311580972
+            },
+            {
+                "state": "PR",
+                "gmv_previous": 46555.999999999985,
+                "gmv_current": 0.0,
+                "gmv_change": -46555.999999999985,
+                "contribution_pct": 4.72413951679996
+            }
+        ],
+        "category_total_gmv_change": -985491.6400000002,
+        "state_total_gmv_change": -985491.6399999994,
+        "category_state_reconcile": true,
+        "data_notes": {
+            "low_volume": true,
+            "partial_month": false,
+            "trailing_months_used": [
+                "2018-06",
+                "2018-07",
+                "2018-08"
+            ]
+        }
+    },
+    "anomaly": null,
+    "anomaly_metadata": null,
+    "anomaly_facts": null,
+    "fact_registry": [],
+    "anomaly_narrative": null,
+    "narrative": "# Monthly Business Performance Report — 2018-09\n\n## 1. Executive Overview\n\n- Total orders: **16**\n- Delivered orders: **0**\n- Delivered GMV: **R$ 0,00**\n- Average order value: **N/A**\n\n> **Low-volume warning:** This month contains fewer than 100 orders. Large percentage changes should be interpreted cautiously.\n\n> **Important:** No delivered orders were recorded. Delivered GMV and AOV should not be interpreted as normal business performance for this month.\n\n## 2. Monthly KPI Scorecard\n\n| KPI | Current | Previous month | MoM change | Same month last year | YoY change | Trailing average |\n|---|---:|---:|---:|---:|---:|---:|\n| Total orders | 16 | 6,512 | -6,496 (-99.75%) | 4,285 | -4,269 (-99.63%) | 6,323.67 |\n| Delivered orders | 0 | 6,351 | -6,351 (-100.00%) | 4,150 | -4,150 (-100.00%) | 6,203.00 |\n| Delivered GMV | R$ 0,00 | R$ 985.491,64 | -R$ 985.491,64 (-100.00%) | R$ 701.077,49 | -R$ 701.077,49 (-100.00%) | R$ 1.008.425,74 |\n| Average order value | N/A | R$ 155,17 | N/A | R$ 168,93 | N/A | R$ 162,66 |\n| New customers | 5 | 6,271 | -6,266 (-99.92%) | 4,130 | -4,125 (-99.88%) | 6,094.00 |\n| Returning customer orders | 11 | 196 | -185 (-94.39%) | 83 | -72 (-86.75%) | 183.33 |\n| Cancellation rate | 93.75% | 1.29% | +92.46 pp | 0.47% | +93.28 pp | 0.74% |\n| Late delivery rate | N/A | 6.19% | N/A | 4.39% | N/A | 3.58% |\n| Average review score | 1.80/5 | 4.26/5 | -2.46 points | 4.19/5 | -2.39 points | 4.27/5 |\n\nThe trailing average uses the eligible months listed in the data notes. It is an arithmetic average of monthly values, not a pooled rate.\n\n## 3. Delivered GMV Change Decomposition\n\nVolume/AOV decomposition is unavailable because one of the comparison months has no delivered orders or missing required values.\n\n## 4. Category Performance\n\nTop category contributors to the GMV decline:\n\n| Category | GMV change | Share of total change |\n|---|---:|---:|\n| beleza_saude | -R$ 135.644,51 | 13.76% |\n| relogios_presentes | -R$ 76.810,84 | 7.79% |\n| cama_mesa_banho | -R$ 75.008,32 | 7.61% |\n| utilidades_domesticas | -R$ 72.559,81 | 7.36% |\n| esporte_lazer | -R$ 59.670,45 | 6.05% |\n\n## 5. Geographic Performance\n\nTop state contributors to the GMV decline:\n\n| State | GMV change | Share of total change |\n|---|---:|---:|\n| SP | -R$ 443.835,20 | 45.04% |\n| MG | -R$ 113.569,86 | 11.52% |\n| RJ | -R$ 111.210,91 | 11.28% |\n| RS | -R$ 51.763,73 | 5.25% |\n| PR | -R$ 46.556,00 | 4.72% |\n\n## 6. Segment Reconciliation\n\nCategory-level and state-level GMV changes reconcile with each other within the 0.01 R$ tolerance.\n\n## 7. Anomaly Detection\n\nNo significant GMV anomaly was detected for 2018-09 under the configured detection rules.\n\n## 8. Data Notes\n\n- Reporting month: 2018-09\n- Low-volume month: True\n- Partial month: False\n- Eligible trailing months: 2018-06, 2018-07, 2018-08\n- Returning customer orders represent orders placed after a customer's first recorded order; they are not a count of distinct returning customers.\n- GMV represents delivered order item value plus freight.\n\n---\n*Generated automatically from the Olist analytics serving database.*",
+    "narrative_source": "template"
+}

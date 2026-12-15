@@ -1,8 +1,8 @@
 # Olist AI Analyst Copilot
 
-An AI-powered business analytics project built using Python, DuckDB, SQL, and Streamlit to transform raw e-commerce data into reliable business insights, answer analytical questions, and generate automated business reports.
+An AI-assisted business analytics project built using Python, DuckDB, SQL, and Gemini to transform raw e-commerce data into reliable business insights, support analytical question answering, and generate automated business reports.
 
-The project focuses on building a practical analytics workflow that combines data engineering, business intelligence, statistical analysis, and controlled LLM integration.
+The project combines data engineering, data quality, business intelligence, statistical analysis, controlled LLM integration, and workflow automation in a practical analytics workflow.
 
 ---
 
@@ -25,7 +25,8 @@ The project also explores how Large Language Models (LLMs) can assist with analy
 - Evaluation benchmark for analytical question answering.
 - Statistical anomaly detection.
 - AI-assisted business report generation.
-- Automated reporting using GitHub Actions.
+- Automated monthly reporting using GitHub Actions.
+- Streamlit dashboard development planned as a future project component.
 
 ### Technology Stack
 
@@ -36,11 +37,26 @@ The project also explores how Large Language Models (LLMs) can assist with analy
 | Database | DuckDB |
 | Querying | SQL |
 | SQL Guardrails | SQLGlot |
-| Visualization | Power BI, Streamlit |
+| Business Intelligence | Power BI |
+| Dashboard Development | Streamlit (in progress) |
 | LLM Integration | Gemini API |
 | Testing | Pytest |
 | Automation | GitHub Actions |
 | Version Control | Git, GitHub |
+
+### Two Main Capabilities
+
+**1. AI Analyst Copilot**
+
+The analytical question-answering layer explores how natural-language business questions can be translated into SQL, executed against analytical data, and checked before presenting results.
+
+Its focus is controlled SQL execution, query guardrails, and evaluation of analytical correctness.
+
+**2. Automated Business Reporting**
+
+The reporting layer processes monthly KPIs, detects unusual performance, compares category and state contributions, and generates business-friendly reports.
+
+It uses Gemini for narrative generation, numerical verification to check generated claims, and a deterministic Python fallback when the LLM is unavailable or produces an invalid response.
 
 ---
 
@@ -112,12 +128,16 @@ The project works with nine CSV datasets:
 
 ### Dataset License
 
-The original Olist dataset is distributed under the **CC BY-NC-SA 4.0** license.
+Source: Olist Brazilian E-Commerce Public Dataset (Kaggle).
 
-Dataset attribution and license terms should be respected when using or redistributing the data and derived materials.
+The original Olist dataset is distributed under the
+**CC BY-NC-SA 4.0** license.
 
-Raw dataset files and local DuckDB databases are excluded from the Git repository.
+Dataset attribution and license terms should be respected
+when using or redistributing the data and derived materials.
 
+Raw dataset files and local DuckDB databases are excluded
+from the Git repository.
 ---
 
 ## 4. Architecture
@@ -127,42 +147,49 @@ The project follows a modular architecture that separates data ingestion, cleani
 ### Data Pipeline
 
 ```text
-             Olist CSV Dataset
-                     |
-                     v
-               Load Raw Data
-                     |
-                     v
-              Raw DuckDB Tables
-                     |
-                     v
-               Data Cleaning
-                     |
-                     v
-              Clean DuckDB Tables
-                     |
-                     v
-             Analytics Engineering
-                     |
-                     v
-             Data Quality Checks
-                     |
-                     v
-             Serving Database
-                     |
-          +----------+----------+
-          |                     |
-          v                     v
-    AI Analyst Layer      Business Reporting
-          |                     |
-          v                     v
-    Text-to-SQL             KPI Analysis
-    Guardrails              Anomaly Detection
-    SQL Execution           Category/State Analysis
-    Result Validation       Gemini Narrative
-          |                     |
-          v                     v
-    Analytical Answers     Markdown / JSON Reports
+                 Olist CSV Dataset
+                         |
+                         v
+                   Load Raw Data
+                         |
+                         v
+                  Raw DuckDB Tables
+                         |
+                         v
+                    Data Cleaning
+                         |
+                         v
+                 Clean DuckDB Tables
+                         |
+                         v
+               Analytics Engineering
+                         |
+                         v
+                Data Quality Checks
+                         |
+                         v
+                 Serving Database
+                         |
+              +----------+----------+
+              |                     |
+              v                     v
+        AI Analyst Layer      Business Reporting
+              |                     |
+              v                     v
+        Text-to-SQL              KPI Analysis
+        Query Guardrails         Anomaly Detection
+        SQL Execution            Category/State Analysis
+        Result Validation        Gemini Narrative
+              |                     |
+              v                     v
+        Analytical Answers    Markdown / JSON Reports
+                                    ^
+                                    |
+                             GitHub Actions
+                             Monthly Workflow
+                                    |
+                                    v
+                            Report Artifacts
 ```
 
 ### Main Pipeline Components
@@ -234,10 +261,12 @@ The data quality framework includes checks for:
 
 The latest recorded validation run reported:
 
-- Total checks: 57
-- Passed: 55
-- Warnings: 2
-- Failed: 0
+| Result | Count |
+|---|---:|
+| Total checks | 57 |
+| Passed | 55 |
+| Warnings | 2 |
+| Failed | 0 |
 
 Warnings are retained for investigation rather than silently modifying potentially meaningful source data.
 
@@ -258,9 +287,12 @@ The evaluation highlights why SQL result validation must consider more than whet
 
 In particular, result ordering and ranking logic can affect whether an analytical answer is correct.
 
+The strict exact-result and corrected order-aware semantic scores represent different evaluation criteria and should not be interpreted as interchangeable metrics.
+
 ### Automated Business Reporting
 
 The project includes an automated reporting pipeline that detects unusual monthly GMV performance and generates a business-friendly report.
+The monthly report includes:
 
 The anomaly detection system uses:
 
@@ -269,6 +301,15 @@ The anomaly detection system uses:
 - An anomaly threshold of 3.5.
 - Exclusion of partial and low-volume months from baseline selection.
 - A minimum of six eligible historical observations.
+- Monthly KPI scorecard covering orders, delivered GMV, AOV,
+  customer activity, cancellation rate, late delivery rate,
+  and review score.
+- Month-over-month and year-over-year comparisons.
+- Trailing three-month averages using eligible historical months.
+- Delivered GMV decomposition into order-volume and AOV effects.
+- Top category and state contributors to GMV changes.
+- Low-volume and partial-month warnings.
+- Statistical anomaly detection with historical baseline metadata.
 
 #### Example Finding: November 2017
 
@@ -285,6 +326,20 @@ The reporting system also identifies category-level and state-level contribution
 For example, São Paulo (SP) was the largest state-level contributor in the generated report, accounting for 37.56% of the GMV change.
 
 Gemini is used to generate the business narrative from verified analytical facts. The generated narrative is checked for unsupported numerical claims, with a deterministic fallback available if the LLM fails.
+
+### Reporting Reliability and Validation
+
+The reporting pipeline was validated locally and through GitHub Actions.
+
+- **Gemini success:** Generates an AI-assisted business narrative from verified analytical facts.
+- **Gemini failure:** Automatically switches to a deterministic Python template.
+- **Numerical verification:** Checks generated narratives for unsupported numerical claims.
+- **Retry and fallback:** Invalid generated narratives can be retried before using the deterministic fallback.
+- **Automated testing:** All 18 tests in the current local test suite passed.
+- **Cloud execution:** The reporting workflow was successfully executed manually through GitHub Actions.
+- **Failure scenario:** The Gemini failure scenario was tested, and the workflow completed successfully using the deterministic fallback.
+
+The scheduled workflow is configured, but its first scheduled execution has not yet been observed.
 
 ---
 
@@ -384,6 +439,11 @@ Generated reports:
 - `reports/monthly_kpi_report.md`
 - `reports/monthly_kpi_report.json`
 
+### Sample Reports
+
+- [November 2017 — Anomaly detected](reports/samples/november_2017.md)
+- [September 2018 — Low-volume month](reports/samples/september_2018.md)
+
 ### 7. Run Automated Tests
 
 ```bash
@@ -400,17 +460,22 @@ The workflow:
 2. Rebuilds the analytics database.
 3. Runs the monthly reporting pipeline.
 4. Generates Markdown and JSON reports.
-5. Uploads the reports as downloadable workflow artifacts.
+5. Adds the report content to the workflow summary.
+6. Uploads the reports as downloadable workflow artifacts.
 
-**Schedule:** Runs monthly on the 1st (UTC). Demonstrated on historical Olist data, so scheduled runs reproduce the same report.
+**Schedule:** The workflow is configured to run monthly on the 1st at 03:00 UTC (08:30 AM IST).
 
-The scheduled workflow is configured for 03:00 UTC on the first day of each month (08:30 AM IST). Manual execution is also available through `workflow_dispatch`.
+Manual execution is also available through GitHub Actions using `workflow_dispatch`.
 
-The schedule is configured but its first scheduled execution has not yet been observed. A successful manual run validates the workflow steps but does not prove that the scheduled trigger has fired.
+The workflow has been successfully tested through manual cloud executions. These tests validated dataset download, pipeline execution, report generation, Gemini narrative generation, deterministic fallback, and artifact upload.
+
+The scheduled workflow is configured, but its first scheduled execution has not yet been observed. A successful manual run validates the workflow steps but does not prove that the scheduled trigger has fired.
 
 Kaggle and Gemini credentials are stored as GitHub repository secrets rather than committed to the repository.
 
 Generated reports are uploaded as workflow artifacts with a configured retention period of 30 days.
+
+---
 
 ## 7. Data Quality Approach
 
@@ -483,6 +548,7 @@ The project has several limitations that should be considered when interpreting 
 - Scheduled execution depends on GitHub Actions availability and successful dataset access.
 - Reports are based on the historical dataset downloaded during each execution.
 - GitHub Actions artifacts are temporary and subject to the configured retention period.
+- The scheduled workflow has been manually tested, but its first scheduled execution has not yet been observed.
 
 ---
 
@@ -497,7 +563,7 @@ Potential improvements for future development include:
 - Add additional anomaly detection for late delivery, cancellations, and other KPIs.
 - Improve report presentation with charts and visual summaries.
 - Add more business-focused explanations and recommendations.
-- Expand Streamlit dashboard capabilities.
+- Develop the Streamlit dashboard and integrate the analytical workflow.
 - Improve automated testing and integration coverage.
 - Explore additional analytical use cases.
 
