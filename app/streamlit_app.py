@@ -29,6 +29,10 @@ import ui_helpers as h  # noqa: E402
 # st.set_page_config must be the first Streamlit call.
 st.set_page_config(page_title="Olist AI Analyst Copilot", layout="wide")
 
+# Theme preference is session-local and can be switched at any time.
+st.session_state.setdefault("ui_light_mode", False)
+IS_LIGHT = bool(st.session_state["ui_light_mode"])
+
 # --------------------------------------------------------------------------
 # Secrets: Streamlit Cloud keeps them in st.secrets; locally .env is used.
 # --------------------------------------------------------------------------
@@ -111,13 +115,193 @@ DEMO_EXAMPLES = [
     },
 ]
 
-# Small, cosmetic CSS. Safe to delete if a Streamlit update changes class names.
+# --------------------------------------------------------------------------
+# Visual system: navy/emerald dark theme + clean light theme.
+# The theme switch changes CSS only; analytics and backend behaviour are untouched.
+# --------------------------------------------------------------------------
+THEME = {
+    "bg": "#F5F8FC" if IS_LIGHT else "#0B1220",
+    "surface": "#FFFFFF" if IS_LIGHT else "#111C2D",
+    "surface_alt": "#F0F4F9" if IS_LIGHT else "#172438",
+    "sidebar": "#FFFFFF" if IS_LIGHT else "#0A1422",
+    "text": "#152238" if IS_LIGHT else "#E8EEF7",
+    "muted": "#63738A" if IS_LIGHT else "#9AAAC0",
+    "border": "#DCE4EE" if IS_LIGHT else "#26364B",
+    "accent": "#059669" if IS_LIGHT else "#10B981",
+    "accent_hover": "#047857" if IS_LIGHT else "#34D399",
+    "accent_soft": "#DDF7EE" if IS_LIGHT else "#123C36",
+    "shadow": "0 12px 32px rgba(15, 23, 42, .07)" if IS_LIGHT else "0 12px 32px rgba(0, 0, 0, .20)",
+}
+MARINE, AMBER, INK = THEME["accent"], "#D99A36", THEME["muted"]
+
 st.markdown(
-    """
+    f"""
     <style>
-    [data-testid="stMainBlockContainer"], .block-container {
-        padding-top: 2rem; max-width: 1200px;
-    }
+    :root {{ color-scheme: {'light' if IS_LIGHT else 'dark'}; }}
+    html, body, [data-testid="stAppViewContainer"], .stApp {{
+        background: {THEME['bg']} !important;
+        color: {THEME['text']} !important;
+    }}
+    [data-testid="stHeader"] {{ background: transparent !important; }}
+    [data-testid="stMainBlockContainer"], .block-container {{
+        max-width: 1320px; padding-top: 2.1rem; padding-bottom: 4rem;
+    }}
+    [data-testid="stSidebar"] {{
+        background: {THEME['sidebar']} !important;
+        border-right: 1px solid {THEME['border']};
+    }}
+    [data-testid="stSidebar"] > div:first-child {{ padding: 1.3rem 1rem 1.5rem; }}
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {{
+        color: {THEME['muted']}; line-height: 1.55;
+    }}
+    h1, h2, h3, h4 {{ color: {THEME['text']} !important; letter-spacing: -.025em; }}
+    h1 {{ font-weight: 750 !important; }}
+    h2, h3 {{ font-weight: 680 !important; }}
+    p, label, li, [data-testid="stCaptionContainer"] {{ color: {THEME['text']}; }}
+    [data-testid="stCaptionContainer"] {{ color: {THEME['muted']} !important; }}
+
+    /* Top navigation */
+    [data-testid="stTabs"] {{ margin-top: .25rem; }}
+    [data-testid="stTabs"] [data-baseweb="tab-list"] {{
+        gap: .45rem; border-bottom: 1px solid {THEME['border']};
+    }}
+    [data-testid="stTabs"] button[data-baseweb="tab"] {{
+        color: {THEME['muted']} !important; font-weight: 620;
+        padding: .85rem 1.05rem; border-radius: 10px 10px 0 0;
+    }}
+    [data-testid="stTabs"] button[data-baseweb="tab"]:hover {{
+        color: {THEME['accent']} !important; background: {THEME['accent_soft']};
+    }}
+    [data-testid="stTabs"] button[aria-selected="true"] {{
+        color: {THEME['accent']} !important;
+    }}
+    [data-testid="stTabs"] [data-baseweb="tab-highlight"] {{ background: {THEME['accent']} !important; }}
+
+    /* Inputs and forms */
+    [data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea,
+    [data-testid="stSelectbox"] [data-baseweb="select"],
+    [data-testid="stNumberInput"] input {{
+        background: {THEME['surface']} !important; color: {THEME['text']} !important;
+        border: 1px solid {THEME['border']} !important; border-radius: 11px !important;
+    }}
+    [data-testid="stTextInput"] input:focus, [data-testid="stTextArea"] textarea:focus {{
+        border-color: {THEME['accent']} !important;
+        box-shadow: 0 0 0 3px {THEME['accent_soft']} !important;
+    }}
+    /* Placeholder contrast: readable in both theme modes. */
+    input::placeholder, textarea::placeholder {{
+        color: {'#66758A' if IS_LIGHT else '#AAB8CA'} !important;
+        opacity: 1 !important;
+    }}
+    [data-testid="stForm"] {{
+        background: {THEME['surface']}; border: 1px solid {THEME['border']};
+        border-radius: 18px; padding: 1.1rem 1.2rem;
+        box-shadow: {THEME['shadow']};
+    }}
+
+    /* Buttons */
+    .stButton > button, [data-testid="stFormSubmitButton"] button {{
+        border: 1px solid {THEME['border']} !important;
+        border-radius: 11px !important; min-height: 2.65rem;
+        padding: .55rem 1rem; font-weight: 650 !important;
+        color: {THEME['text']} !important; background: {THEME['surface']} !important;
+        transition: all .16s ease-in-out;
+    }}
+    .stButton > button:hover {{
+        border-color: {THEME['accent']} !important; color: {THEME['accent']} !important;
+        transform: translateY(-1px); box-shadow: {THEME['shadow']};
+    }}
+    [data-testid="stFormSubmitButton"] button,
+    .stButton > button[kind="primary"] {{
+        background: linear-gradient(135deg, {THEME['accent']}, {THEME['accent_hover']}) !important;
+        border-color: {THEME['accent']} !important; color: #FFFFFF !important;
+    }}
+    [data-testid="stFormSubmitButton"] button:hover,
+    .stButton > button[kind="primary"]:hover {{
+        filter: brightness(1.06); color: #FFFFFF !important;
+    }}
+
+    /* Containers, metrics, expanders and data */
+    [data-testid="stMetric"] {{
+        background: {THEME['surface']}; border: 1px solid {THEME['border']};
+        border-radius: 16px; padding: 1rem 1.1rem; box-shadow: {THEME['shadow']};
+    }}
+    [data-testid="stMetricLabel"] {{
+        color: {THEME['muted']} !important; font-size: .88rem !important;
+        line-height: 1.25 !important; overflow-wrap: anywhere !important;
+    }}
+    [data-testid="stMetricValue"] {{
+        color: {THEME['text']} !important; font-size: clamp(1.15rem, 2vw, 1.85rem) !important;
+        line-height: 1.2 !important; overflow-wrap: anywhere !important;
+        word-break: break-word !important; white-space: normal !important;
+        overflow: visible !important; text-overflow: clip !important;
+    }}
+    [data-testid="stMetricValue"] > div {{
+        white-space: normal !important; overflow-wrap: anywhere !important;
+        word-break: break-word !important; text-overflow: clip !important;
+    }}
+    [data-testid="stMetricDelta"] {{ font-size: .82rem !important; }}
+    [data-testid="stMetric"] {{ min-width: 0; overflow: hidden; }}
+    [data-testid="stExpander"] {{
+        background: {THEME['surface']}; border: 1px solid {THEME['border']};
+        border-radius: 13px;
+    }}
+    [data-testid="stDataFrame"], [data-testid="stTable"] {{
+        border: 1px solid {THEME['border']}; border-radius: 12px; overflow: hidden;
+        background: {THEME['surface']} !important;
+    }}
+    [data-testid="stMarkdownContainer"] table {{
+        width: 100%; border-collapse: collapse; background: {THEME['surface']} !important;
+    }}
+    [data-testid="stMarkdownContainer"] table th {{
+        background: {THEME['surface_alt']} !important; color: {THEME['text']} !important;
+        border-color: {THEME['border']} !important;
+    }}
+    [data-testid="stMarkdownContainer"] table td {{
+        background: {THEME['surface']} !important; color: {THEME['text']} !important;
+        border-color: {THEME['border']} !important;
+    }}
+    hr {{ border-color: {THEME['border']} !important; }}
+    [data-testid="stAlert"] {{ border-radius: 12px; }}
+
+    /* Sidebar identity and resource links */
+    .brand-lockup {{ display:flex; align-items:center; gap:.75rem; margin:.25rem 0 1rem; }}
+    .brand-mark {{
+        width:42px; height:42px; border-radius:13px; display:flex; align-items:center;
+        justify-content:center; color:white; font-weight:850; font-size:1.15rem;
+        background:linear-gradient(145deg, {THEME['accent']}, #0F766E);
+        box-shadow:0 8px 20px {THEME['accent']}33;
+    }}
+    .brand-title {{ color:{THEME['text']}; font-size:1.04rem; font-weight:760; line-height:1.2; }}
+    .brand-subtitle {{ color:{THEME['muted']}; font-size:.76rem; margin-top:.18rem; }}
+    .side-section-label {{
+        color:{THEME['muted']}; font-size:.70rem; font-weight:750;
+        letter-spacing:.12em; text-transform:uppercase; margin:1.2rem 0 .55rem;
+    }}
+    a.resource-link {{
+        display:flex; align-items:center; gap:.7rem; width:100%; box-sizing:border-box;
+        margin:.42rem 0; padding:.72rem .8rem; border:1px solid {THEME['border']};
+        border-radius:11px; background:{THEME['surface']}; color:{THEME['text']} !important;
+        text-decoration:none !important; font-size:.88rem; font-weight:620;
+        transition:all .15s ease;
+    }}
+    a.resource-link:hover {{
+        border-color:{THEME['accent']}; background:{THEME['accent_soft']};
+        color:{THEME['accent']} !important; transform:translateX(2px);
+    }}
+    .side-status {{
+        margin-top:1.2rem; padding:.8rem .85rem; border:1px solid {THEME['border']};
+        border-radius:13px; background:{THEME['surface_alt']}; color:{THEME['muted']};
+        font-size:.78rem; line-height:1.45;
+    }}
+    .side-status strong {{ color:{THEME['text']}; }}
+    .page-kicker {{ color:{THEME['accent']}; text-transform:uppercase; letter-spacing:.13em;
+        font-size:.72rem; font-weight:800; margin-bottom:.4rem; }}
+    @media (max-width: 800px) {{
+        [data-testid="stMainBlockContainer"], .block-container {{ padding:1.2rem 1rem 3rem; }}
+        [data-testid="stTabs"] [data-baseweb="tab-list"] {{ gap:0; }}
+        [data-testid="stTabs"] button[data-baseweb="tab"] {{ padding:.65rem .55rem; font-size:.85rem; }}
+    }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -127,7 +311,23 @@ st.markdown(
 # --------------------------------------------------------------------------
 # Small wrappers so the app works across Streamlit versions
 # --------------------------------------------------------------------------
+def themed_chart(chart):
+    """Apply the active UI palette to Altair charts."""
+    return chart.configure(
+        background=THEME["surface"],
+        view=alt.ViewConfig(stroke=THEME["border"]),
+        axis=alt.AxisConfig(
+            labelColor=THEME["muted"], titleColor=THEME["text"],
+            domainColor=THEME["border"], tickColor=THEME["border"],
+            gridColor=THEME["border"], gridOpacity=0.65,
+        ),
+        legend=alt.LegendConfig(labelColor=THEME["text"], titleColor=THEME["text"]),
+        title=alt.TitleConfig(color=THEME["text"]),
+    )
+
+
 def show_chart(chart):
+    chart = themed_chart(chart)
     try:
         st.altair_chart(chart, width="stretch")
     except TypeError:
@@ -135,10 +335,21 @@ def show_chart(chart):
 
 
 def show_df(df):
+    # Styler keeps dataframe cells aligned with the active app theme.
+    styled = (df.style
+              .set_properties(**{"background-color": THEME["surface"],
+                                 "color": THEME["text"],
+                                 "border-color": THEME["border"]})
+              .set_table_styles([
+                  {"selector": "th", "props": [("background-color", THEME["surface_alt"]),
+                                                    ("color", THEME["text"]),
+                                                    ("border-color", THEME["border"])]},
+                  {"selector": "td", "props": [("border-color", THEME["border"])]},
+              ]))
     try:
-        st.dataframe(df, width="stretch", hide_index=True)
+        st.dataframe(styled, width="stretch", hide_index=True)
     except TypeError:
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(styled, use_container_width=True, hide_index=True)
 
 
 def wide_button(label, key):
@@ -399,19 +610,31 @@ except Exception as exc:  # noqa: BLE001
     DATA_ERROR = exc
 
 with st.sidebar:
-    st.markdown("### Olist AI Analyst Copilot")
-    st.write("Ask questions about a Brazilian e-commerce dataset. Every query is checked "
-             "before it runs, and every answer shows its SQL.")
-    st.markdown(f"[Code on GitHub]({GITHUB})")
-    st.markdown(f"[Evaluation report]({GITHUB}/blob/main/docs/EVAL_REPORT_day11.md)")
-    st.markdown(f"[Security notes]({GITHUB}/blob/main/docs/SECURITY.md)")
-    st.divider()
+    st.markdown(
+        "<div class='brand-lockup'><div class='brand-mark'>O</div>"
+        "<div><div class='brand-title'>Olist AI Analyst</div>"
+        "<div class='brand-subtitle'>Business intelligence workspace</div></div></div>",
+        unsafe_allow_html=True,
+    )
+    st.toggle("Light theme", key="ui_light_mode", help="Switch between dark and light appearance.")
+    st.markdown("<div class='side-section-label'>Workspace</div>", unsafe_allow_html=True)
+    st.caption("Ask questions about Brazilian e-commerce orders. Every query is checked before it runs, and every answer shows its SQL.")
+    st.markdown("<div class='side-section-label'>Project resources</div>", unsafe_allow_html=True)
+    st.markdown(
+        f"<a class='resource-link' href='{GITHUB}' target='_blank' rel='noopener noreferrer'>"
+        "<span>⌘</span><span>GitHub repository</span></a>"
+        f"<a class='resource-link' href='{GITHUB}/blob/main/docs/EVAL_REPORT_day11.md' target='_blank' rel='noopener noreferrer'>"
+        "<span>▤</span><span>Evaluation report</span></a>"
+        f"<a class='resource-link' href='{GITHUB}/blob/main/docs/SECURITY.md' target='_blank' rel='noopener noreferrer'>"
+        "<span>◇</span><span>Security notes</span></a>",
+        unsafe_allow_html=True,
+    )
+    st.markdown("<div class='side-section-label'>Session</div>", unsafe_allow_html=True)
     if LIVE_ENABLED:
         left_count = max(0, h.MAX_LIVE_PER_SESSION - st.session_state["live_count"])
-        st.caption(f"Live AI questions left in this session: {left_count}")
+        st.markdown(f"<div class='side-status'>● &nbsp; <strong>AI session</strong><br>{left_count} live questions remaining</div>", unsafe_allow_html=True)
     else:
-        st.caption("Live AI questions are switched off in this deployment. "
-                   "Saved examples still run.")
+        st.markdown("<div class='side-status'>● &nbsp; <strong>Saved examples available</strong><br>Live AI is currently switched off.</div>", unsafe_allow_html=True)
 
 if DATA_ERROR is not None:
     st.warning("The analytics database could not be opened, so some tabs are limited.")
@@ -423,6 +646,7 @@ tab_ask, tab_overview, tab_report, tab_sql, tab_about = st.tabs(
 # Ask
 # --------------------------------------------------------------------------
 with tab_ask:
+    st.markdown("<div class='page-kicker'>Olist analytics workspace</div>", unsafe_allow_html=True)
     st.header("Ask a question about Olist's orders")
     st.write(SCOPE)
 
@@ -563,9 +787,11 @@ with tab_report:
                 st.warning("This month has very few orders, so most figures are not representative. "
                            "It is kept as an example of how the report handles an edge case.")
             kpi_rows = h.report_kpi_rows(snapshot)
-            for column, row in zip(st.columns(len(kpi_rows)), kpi_rows):
-                column.metric(row["label"], row["value"], row["delta"],
-                              delta_color=row["delta_color"])
+            for start in range(0, len(kpi_rows), 3):
+                metric_columns = st.columns(3)
+                for column, row in zip(metric_columns, kpi_rows[start:start + 3]):
+                    column.metric(row["label"], row["value"], row["delta"],
+                                  delta_color=row["delta_color"])
             st.caption("Changes are against the previous month. Late delivery and cancellation "
                        "rates are shown in percentage points; lower is better.")
             if (data or {}).get("narrative_source"):
