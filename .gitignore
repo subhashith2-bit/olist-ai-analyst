@@ -10,6 +10,7 @@ data/raw/*
 
 # DuckDB databases and temporary files
 *.duckdb
+!olist_serving.duckdb
 *.duckdb.tmp/
 
 # Environment variables and secrets

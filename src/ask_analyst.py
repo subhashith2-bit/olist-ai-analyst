@@ -1,14 +1,22 @@
 
 import duckdb
-import llm
 import pandas as pd
 import time
 
 from pathlib import Path
-from sql_guardrails import validate_sql, enforce_limit
-from query_cache import get_cached_sql, save_cached_sql
-from query_executor import execute_with_timeout
 
+# Support both package imports and direct script execution.
+try:
+    from . import llm
+    from .sql_guardrails import validate_sql, enforce_limit
+    from .query_cache import get_cached_sql, save_cached_sql
+    from .query_executor import execute_with_timeout
+
+except ImportError:
+    import llm
+    from sql_guardrails import validate_sql, enforce_limit
+    from query_cache import get_cached_sql, save_cached_sql
+    from query_executor import execute_with_timeout
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SERVING_DB = PROJECT_ROOT / "olist_serving.duckdb"
@@ -143,9 +151,19 @@ def log_run(
         log_con.close()
 
 
-def main():
 
-    question = input("Ask a business question: ")
+def run_analyst(question):
+    """Run the AI analyst workflow and return structured results."""
+
+    if not isinstance(question, str) or not question.strip():
+        raise ValueError("Please enter a business question.")
+
+    question = question.strip()
+
+    if not SERVING_DB.exists():
+        raise FileNotFoundError(
+            f"Serving database not found: {SERVING_DB}"
+        )
 
     prompt = f"""
 {SCHEMA}
@@ -158,25 +176,22 @@ Generate SQL to answer this question.
 
     generated_sql = None
     final_sql = None
-
-    validation_status = "NOT_CHECKED"
     validation_message = None
+    validation_status = "NOT_CHECKED"
     execution_status = "NOT_EXECUTED"
     error_message = None
 
     llm_seconds = 0
     sql_seconds = None
     rows_returned = None
+    cache_seconds = 0
+    cache_hit = False
 
     used_model = llm.MODEL_NAME
+    result = None
 
-    # Cache and LLM timing
-    cache_seconds = 0
-
-    # SQL generation, caching and repair
+    # 1. Check SQL cache and generate SQL if needed.
     try:
-
-        # Check primary model cache
         cache_start = time.perf_counter()
 
         cached_sql = get_cached_sql(
@@ -186,9 +201,7 @@ Generate SQL to answer this question.
 
         if cached_sql:
             used_model = llm.MODEL_NAME
-
         else:
-            # Check fallback model cache
             cached_sql = get_cached_sql(
                 question,
                 llm.FALLBACK_MODEL
@@ -202,23 +215,16 @@ Generate SQL to answer this question.
         )
 
         if cached_sql:
-
-            print("\n===== CACHE HIT =====")
-
+            cache_hit = True
             generated_sql = cached_sql
 
-            # Always validate cached SQL
+            # Always validate cached SQL.
             is_valid, validation_message = validate_sql(
                 generated_sql
             )
 
+            # Regenerate if cached SQL is no longer valid.
             if not is_valid:
-
-                print(
-                    "Cached SQL failed validation. "
-                    "Regenerating..."
-                )
-
                 llm_start = time.perf_counter()
 
                 generated_sql, is_valid, validation_message = (
@@ -241,9 +247,6 @@ Generate SQL to answer this question.
                     )
 
         else:
-
-            print("\n===== CACHE MISS =====")
-
             llm_start = time.perf_counter()
 
             generated_sql, is_valid, validation_message = (
@@ -265,144 +268,151 @@ Generate SQL to answer this question.
                     generated_sql
                 )
 
-    except Exception as e:
-
-        error_message = str(e)
+    except Exception as error:
+        error_message = str(error)
         execution_status = "LLM_FAILED"
 
-        print(f"\nGeneration or cache error: {e}")
-
         log_run(
-            question,
-            used_model,
-            generated_sql,
-            validation_status,
-            validation_message,
-            final_sql,
-            execution_status,
-            error_message,
-            llm_seconds,
-            sql_seconds,
-            rows_returned
+            question, used_model, generated_sql,
+            validation_status, validation_message,
+            final_sql, execution_status, error_message,
+            llm_seconds, sql_seconds, rows_returned
         )
 
-        return
+        return {
+            "question": question,
+            "status": execution_status,
+            "error": error_message,
+            "generated_sql": generated_sql,
+            "final_sql": final_sql,
+            "result": None,
+            "model": used_model,
+            "cache_hit": cache_hit
+        }
 
-    print("\n===== GENERATED SQL =====")
-    print(generated_sql)
-
+    # 2. Reject SQL that failed validation.
     validation_status = "PASSED" if is_valid else "REJECTED"
 
-    print("\n===== VALIDATION =====")
-    print(validation_message)
-
     if not is_valid:
-
         execution_status = "REJECTED"
 
-        print("Query rejected after maximum repair attempts.")
-
         log_run(
-            question,
-            used_model,
-            generated_sql,
-            validation_status,
-            validation_message,
-            final_sql,
-            execution_status,
-            error_message,
-            llm_seconds,
-            sql_seconds,
-            rows_returned
+            question, used_model, generated_sql,
+            validation_status, validation_message,
+            final_sql, execution_status, error_message,
+            llm_seconds, sql_seconds, rows_returned
         )
 
-        return
-
-    # Enforce result limit
-    final_sql = enforce_limit(generated_sql)
-
-    print("\n===== FINAL SQL (LIMIT ENFORCED) =====")
-    print(final_sql)
-
-    # Execute against isolated serving database
-    con = duckdb.connect(
-        str(SERVING_DB),
-        read_only=True,
-        config={
-            "enable_external_access": "false",
-            "memory_limit": "2GB"
+        return {
+            "question": question,
+            "status": execution_status,
+            "error": validation_message,
+            "generated_sql": generated_sql,
+            "final_sql": None,
+            "result": None,
+            "model": used_model,
+            "cache_hit": cache_hit
         }
-    )
 
-    sql_start = time.perf_counter()
-
+    # 3. Enforce result limit and execute SQL.
     try:
+        final_sql = enforce_limit(generated_sql)
 
-        result = execute_with_timeout(
-            con,
-            final_sql,
-            timeout_seconds=5
+        con = duckdb.connect(
+            str(SERVING_DB),
+            read_only=True,
+            config={
+                "enable_external_access": "false",
+                "memory_limit": "2GB"
+            }
         )
 
-        sql_seconds = round(
-            time.perf_counter() - sql_start, 3
-        )
+        sql_start = time.perf_counter()
 
-        rows_returned = len(result)
-        execution_status = "SUCCESS"
-
-        print("\n===== RESULT =====")
-
-        pd.options.display.float_format = "{:,.2f}".format
-
-        print(result.to_string(index=False))
-
-        if rows_returned == 500:
-            print(
-                "\nNOTE: Showing up to 500 rows. "
-                "Results may be truncated. Refine your question "
-                "to narrow the results."
+        try:
+            result = execute_with_timeout(
+                con,
+                final_sql,
+                timeout_seconds=5
             )
 
-    except Exception as e:
+            execution_status = "SUCCESS"
+            rows_returned = len(result)
+
+        finally:
+            con.close()
 
         sql_seconds = round(
             time.perf_counter() - sql_start, 3
         )
 
-        error_message = str(e)
+    except Exception as error:
+        error_message = str(error)
         execution_status = "SQL_FAILED"
 
-        print(
-            f"\nQuery execution failed or timed out: {e}"
-        )
+        if sql_seconds is None and "sql_start" in locals():
+            sql_seconds = round(
+                time.perf_counter() - sql_start, 3
+            )
 
-    finally:
-        con.close()
-
-    # Log completed run
+    # 4. Record the completed run.
     log_run(
-        question,
-        used_model,
-        generated_sql,
-        validation_status,
-        validation_message,
-        final_sql,
-        execution_status,
-        error_message,
-        llm_seconds,
-        sql_seconds,
-        rows_returned
+        question, used_model, generated_sql,
+        validation_status, validation_message,
+        final_sql, execution_status, error_message,
+        llm_seconds, sql_seconds, rows_returned
     )
 
-    print("\n===== RUN TIMING =====")
-    print(f"Cache lookup time: {cache_seconds} seconds")
-    print(f"LLM generation time: {llm_seconds} seconds")
-    print(f"SQL execution time: {sql_seconds} seconds")
-    print(f"Model used: {used_model}")
-    print(f"Execution status: {execution_status}")
+    return {
+        "question": question,
+        "status": execution_status,
+        "error": error_message,
+        "generated_sql": generated_sql,
+        "final_sql": final_sql,
+        "validation_status": validation_status,
+        "validation_message": validation_message,
+        "result": result,
+        "rows_returned": rows_returned,
+        "model": used_model,
+        "cache_hit": cache_hit,
+        "cache_seconds": cache_seconds,
+        "llm_seconds": llm_seconds,
+        "sql_seconds": sql_seconds
+    }
 
-    print("\nRun recorded in llm_runs.duckdb")
+
+def main():
+    """Retain the original terminal interface."""
+
+    question = input("Ask a business question: ")
+
+    response = run_analyst(question)
+
+    print("\n===== STATUS =====")
+    print(response["status"])
+
+    if response["error"]:
+        print("\n===== ERROR =====")
+        print(response["error"])
+
+    if response["generated_sql"]:
+        print("\n===== GENERATED SQL =====")
+        print(response["generated_sql"])
+
+    if response["final_sql"]:
+        print("\n===== FINAL SQL =====")
+        print(response["final_sql"])
+
+    if response["result"] is not None:
+        print("\n===== RESULT =====")
+        print(response["result"].to_string(index=False))
+
+    print("\n===== RUN DETAILS =====")
+    print("Model:", response["model"])
+    print("Cache hit:", response["cache_hit"])
+    print("Rows returned:", response["rows_returned"])
+    print("LLM time:", response["llm_seconds"])
+    print("SQL time:", response["sql_seconds"])
 
 
 if __name__ == "__main__":
