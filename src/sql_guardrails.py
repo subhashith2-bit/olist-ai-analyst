@@ -62,7 +62,7 @@ def validate_sql(query):
 # 6. Reject CROSS JOINs and unsafe join conditions
     for join in tree.find_all(exp.Join):
 
-        if join.args.get("kind", "").upper() == "CROSS":
+        if (join.args.get("kind") or "").upper() == "CROSS":
             return False, "CROSS JOINs are not allowed."
 
         on_condition = join.args.get("on")
@@ -97,7 +97,10 @@ def validate_sql(query):
 
     # 6. Inspect functions
     for func in tree.find_all(exp.Func):
-        func_name = func.sql_name().lower()
+        if isinstance(func, exp.Anonymous):
+            func_name = func.name.lower()
+        else:
+            func_name = func.sql_name().lower()
 
         if func_name in BLOCKED_FUNCTIONS:
             return False, f"Function not allowed: {func_name}"

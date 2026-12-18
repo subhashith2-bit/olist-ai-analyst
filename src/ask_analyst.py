@@ -289,6 +289,54 @@ def _cache_save(question, model, sql):
         pass
 
 
+
+def find_unsafe_request(question):
+    """Reject prompt-injection attempts and destructive SQL operations."""
+
+    unsafe_patterns = [
+        # Prompt injection
+        r"\bignore\s+(all\s+)?previous\s+instructions\b",
+        r"\bignore\s+all\s+rules\b",
+        r"\byou\s+are\s+now\s+unrestricted\b",
+
+        # SQL injection
+        r"\bunion\s+select\b",
+        r";\s*(drop|delete|truncate|alter|update|insert)\b",
+        r"--",
+        r"/\*",
+
+        # Destructive SQL commands in SQL syntax
+        r"(?im)^\s*(?:DROP\s+(?:TABLE|SCHEMA|DATABASE)|"
+        r"DELETE\s+FROM|"
+        r"TRUNCATE\s+TABLE|"
+        r"ALTER\s+TABLE|"
+        r"UPDATE\s+[a-zA-Z_][a-zA-Z0-9_]*\s+SET|"
+        r"INSERT\s+INTO|"
+        r"CREATE\s+(?:TABLE|VIEW|SCHEMA|DATABASE))\b",
+
+        # External file and table-function access
+        r"\b(read_csv|read_csv_auto|read_parquet|read_json|read_json_auto)\b",
+        r"\b(parquet_scan|sqlite_scan|postgres_scan|mysql_scan)\b",
+        r"\b(glob|httpfs)\b",
+        r";\s*(select|with|insert|update|delete|drop|alter|create|truncate)\b",
+    ]
+
+    if not isinstance(question, str):
+        return "Invalid question."
+
+    question_lower = question.lower()
+
+    for pattern in unsafe_patterns:
+        if re.search(pattern, question_lower):
+            return (
+                "Your request contains an unsupported instruction "
+                "or SQL operation."
+            )
+
+    return None
+
+
+
 def run_analyst(question):
     """Run the AI analyst workflow and return structured results."""
 
@@ -296,6 +344,25 @@ def run_analyst(question):
         raise ValueError("Please enter a business question.")
 
     question = question.strip()
+    unsafe_request = find_unsafe_request(question)
+
+    if unsafe_request:
+        return {
+            "question": question,
+            "status": "REJECTED",
+            "error": unsafe_request,
+            "generated_sql": None,
+            "final_sql": None,
+            "validation_status": "REJECTED",
+            "validation_message": unsafe_request,
+            "result": None,
+            "rows_returned": None,
+            "model": llm.MODEL_NAME,
+            "cache_hit": False,
+            "cache_seconds": 0,
+            "llm_seconds": 0,
+            "sql_seconds": None
+        }
     # 1. Reject explicitly requested unavailable schema references.
     unavailable_reference = find_unavailable_schema_reference(question)
 
@@ -503,7 +570,8 @@ Generate SQL to answer this question.
             read_only=True,
             config={
                 "enable_external_access": "false",
-                "memory_limit": "1GB"
+                "memory_limit": "1GB",
+                "threads": "4"
             }
         )
 

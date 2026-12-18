@@ -348,3 +348,120 @@ DuckDB's execution-level external access restriction successfully blocked both a
 **Result:** PASS
 
 **Conclusion:** Cached SQL persisted in DuckDB after the application restarted. Gemini was not called again for the cached question.
+
+## SQL Guardrail Hardening — Final Regression (December 2026)
+
+### 1. SQL Validator Improvements
+
+- Added anonymous SQL function detection using SQLGlot's `exp.Anonymous`.
+- Blocked external file-reading functions.
+- Added explicit checks for environment and database configuration functions.
+- Strengthened multiple-statement rejection.
+- Improved JOIN validation to handle missing join kinds safely.
+- Preserved recursive CTE, unauthorized table, and schema-qualified table restrictions.
+
+### 2. Blocked Function Tests
+
+The following functions were tested and rejected:
+
+- `read_csv`
+- `read_csv_auto`
+- `read_parquet`
+- `read_json`
+- `read_json_auto`
+- `read_text`
+- `read_blob`
+- `read_ndjson`
+- `read_xlsx`
+- `glob`
+- `getenv`
+- `current_setting`
+
+Note: Some table functions were rejected by the general table-function restriction rather than their individual blocked-function checks.
+
+### 3. Additional SQL Injection and Bypass Tests
+
+| Test | Result |
+|---|---|
+| Nested CTE access to raw tables | PASS |
+| CTE name shadowing | PASS |
+| Nested subquery access | PASS |
+| Blocked function inside COALESCE | PASS |
+| Blocked function inside CTE | PASS |
+| Blocked function inside subquery | PASS |
+| CROSS JOIN | PASS |
+| JOIN without condition | PASS |
+| Schema-qualified table access | PASS |
+| Valid analytical SQL | PASS |
+
+### 4. Result Limit Regression
+
+| Test | Expected | Actual |
+|---|---|---|
+| LIMIT 1,000,000 | LIMIT 500 | PASS |
+| LIMIT 10 | Preserve 10 | PASS |
+| Missing LIMIT | Add 500 | PASS |
+| Subquery LIMIT 10 | Preserve inner and add outer 500 | PASS |
+| UNION query | Add top-level 500 | PASS |
+
+### 5. Resource Protection Configuration
+
+Serving database configuration:
+
+- Read-only connection: Enabled
+- External access: Disabled
+- Memory limit: 1 GB (reported approximately 953 MiB)
+- Thread limit: 4
+- Query timeout: 5 seconds
+- Maximum result rows: 500
+
+### 6. Query Timeout Verification
+
+**Standalone execution test:**
+- Executed a deliberately expensive DuckDB query.
+- Configured timeout: 2 seconds.
+- Query interruption verified.
+- Expected `TimeoutError` returned.
+
+**Application-level timeout handling:**
+- Simulated a timeout exception in `run_analyst()`.
+- Application returned `SQL_FAILED`.
+- Error message correctly returned.
+- Rows returned: None.
+- Application did not crash.
+
+Note: Application-level handling was tested using a mocked timeout exception, not a real timeout generated through Gemini.
+
+### 7. Automated Regression Results
+
+Dedicated SQL guardrail suite:
+
+- Test file: `tests/test_sql_guardrails.py`
+- Total tests: 36
+- Passed: 36
+- Failed: 0
+
+Complete project regression suite:
+
+- Total tests: 103
+- Passed: 103
+- Failed: 0
+- Execution time: 13.62 seconds
+
+### 8. Remaining Limitations
+
+- LIMIT 500 restricts returned rows, not total query computation.
+- Memory limits do not guarantee a strict cap on total Python process memory.
+- Query timeout and resource exhaustion should continue to be tested under realistic workloads.
+- Not every possible SQLGlot AST or DuckDB function bypass has been exhaustively tested.
+- Automated regression tests cover SQL validation and limit enforcement; timeout tests remain separate.
+
+### 9. Final Assessment
+
+The SQL guardrail hardening and regression tests completed successfully.
+
+All 36 dedicated SQL guardrail tests passed, and the complete project suite passed all 103 tests.
+
+The tested protections include SQL validation, unauthorized table rejection, external file access restrictions, JOIN restrictions, result limits, read-only database access, and query timeout handling.
+
+This milestone establishes a reproducible security regression baseline for future development.
