@@ -51,6 +51,8 @@ _bootstrap_secrets()
 # --------------------------------------------------------------------------
 try:
     from src.ask_analyst import run_analyst
+    st.sidebar.write("Backend module:", run_analyst.__module__)
+    st.sidebar.write("Backend file:", run_analyst.__code__.co_filename)
     from src.query_executor import execute_with_timeout
     from src.sql_guardrails import enforce_limit, validate_sql
     BACKEND_ERROR = None
