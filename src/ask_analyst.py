@@ -18,10 +18,10 @@ except ImportError:
     from query_cache import get_cached_sql, save_cached_sql
     from query_executor import execute_with_timeout
 
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SERVING_DB = PROJECT_ROOT / "olist_serving.duckdb"
 LOG_DB = PROJECT_ROOT / "llm_runs.duckdb"
-
 
 SCHEMA_FILE = PROJECT_ROOT / "docs" / "schema_for_llm.md"
 
@@ -97,10 +97,11 @@ def log_run(
     sql_seconds,
     rows_returned
 ):
-
-    log_con = duckdb.connect(str(LOG_DB))
+    log_con = None
 
     try:
+        log_con = duckdb.connect(str(LOG_DB))
+
         log_con.execute("""
             CREATE TABLE IF NOT EXISTS llm_runs (
                 run_timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -147,9 +148,29 @@ def log_run(
             rows_returned
         ])
 
-    finally:
-        log_con.close()
+    except Exception as exc:
+        print(f"Run logging skipped: {type(exc).__name__}")
 
+    finally:
+        if log_con is not None:
+            try:
+                log_con.close()
+            except Exception as exc:
+                print(f"Run logging cleanup skipped: {type(exc).__name__}")
+
+
+def _cache_get(question, model):
+    try:
+        return get_cached_sql(question, model)
+    except Exception:
+        return None
+
+
+def _cache_save(question, model, sql):
+    try:
+        save_cached_sql(question, model, sql)
+    except Exception:
+        pass
 
 
 def run_analyst(question):
@@ -194,7 +215,7 @@ Generate SQL to answer this question.
     try:
         cache_start = time.perf_counter()
 
-        cached_sql = get_cached_sql(
+        cached_sql = _cache_get(
             question,
             llm.MODEL_NAME
         )
@@ -202,7 +223,7 @@ Generate SQL to answer this question.
         if cached_sql:
             used_model = llm.MODEL_NAME
         else:
-            cached_sql = get_cached_sql(
+            cached_sql = _cache_get(
                 question,
                 llm.FALLBACK_MODEL
             )
@@ -240,7 +261,7 @@ Generate SQL to answer this question.
                 )
 
                 if is_valid:
-                    save_cached_sql(
+                    _cache_save(
                         question,
                         used_model,
                         generated_sql
@@ -262,7 +283,7 @@ Generate SQL to answer this question.
             )
 
             if is_valid:
-                save_cached_sql(
+                _cache_save(
                     question,
                     used_model,
                     generated_sql
@@ -323,7 +344,7 @@ Generate SQL to answer this question.
             read_only=True,
             config={
                 "enable_external_access": "false",
-                "memory_limit": "2GB"
+                "memory_limit": "1GB"
             }
         )
 

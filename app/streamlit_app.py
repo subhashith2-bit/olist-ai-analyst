@@ -75,8 +75,8 @@ GITHUB = "https://github.com/subhashith2-bit/olist-ai-analyst"
 
 # Must match the config used in src/ask_analyst.py exactly: DuckDB refuses two
 # connections to the same file with different settings inside one process.
-# For the cloud, change "2GB" to "1GB" in BOTH files together.
-DB_CONFIG = {"enable_external_access": "false", "memory_limit": "2GB"}
+# For the cloud, change "1GB" to "1GB" in BOTH files together.
+DB_CONFIG = {"enable_external_access": "false", "memory_limit": "1GB"}
 APPROVED_TABLES = ["monthly_kpis", "category_metrics", "customer_metrics", "fact_orders"]
 
 MARINE, AMBER, INK = "#0F5C8C", "#D98E04", "#16212C"
@@ -562,17 +562,33 @@ def render_answer(answer):
     if answer["rows"] >= h.ROW_CAP:
         st.caption(f"Showing the first {h.ROW_CAP} rows. Ask a narrower question to see the rest.")
 
+    
     spec = h.pick_chart(df)
+
     if spec:
-        left, right = st.columns([1, 1])
-        with left:
-            show_df(display_frame(df))
-        with right:
+        view = st.radio(
+            "Result view",
+            ["Chart", "Data"],
+            horizontal=True,
+            key="answer_result_view",
+            label_visibility="collapsed"
+        )
+
+        if view == "Chart":
             show_chart(build_chart(df, spec))
+
             if spec["kind"] == "bar":
-                st.caption("Bars are sorted by value for readability. The table keeps the query's order.")
+                st.caption(
+                    "Bars are sorted by value for readability. "
+                    "The table keeps the query's order."
+                )
+
+        else:
+            show_df(display_frame(df))
+
     else:
         show_df(display_frame(df))
+
 
     with st.expander("SQL behind this answer", expanded=True):
         st.code(answer["sql"], language="sql")

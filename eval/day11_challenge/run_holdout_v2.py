@@ -731,7 +731,7 @@ def main():
         read_only=True,
         config={
             "enable_external_access": "false",
-            "memory_limit": "2GB"
+            "memory_limit": "1GB"
         }
     )
 

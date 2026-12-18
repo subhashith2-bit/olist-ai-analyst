@@ -23,7 +23,7 @@ The project implements multiple protection layers to reduce these risks.
 | Serving database isolation | `olist_serving.duckdb` | Separates approved analytics data from raw tables |
 | Read-only access | `read_only=True` | Prevents database modifications |
 | External access restriction | `enable_external_access=false` | Blocks external file access |
-| Memory limit | `memory_limit=2GB` | Sets a DuckDB memory budget |
+| Memory limit | `memory_limit=1GB` | Sets a DuckDB memory budget |
 | Result limit | `enforce_limit()` | Restricts returned rows to a maximum of 500 |
 | Execution timeout | `execute_with_timeout()` | Interrupts queries after 5 seconds |
 | Execution logging | `llm_runs.duckdb` | Records questions, SQL, validation, execution status, errors and timings |
