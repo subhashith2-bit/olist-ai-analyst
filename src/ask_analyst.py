@@ -1,7 +1,7 @@
-
 import duckdb
 import pandas as pd
 import time
+import re
 
 from pathlib import Path
 
@@ -37,6 +37,122 @@ def clean_sql(sql):
         sql = sql.replace("```sql", "").replace("```", "").strip()
 
     return sql
+
+
+
+
+
+def find_unavailable_schema_reference(question):
+    """Detect explicitly requested tables or columns outside the approved schema."""
+
+    approved_schema = {
+        "fact_orders": {
+            "order_id", "customer_id", "customer_city", "customer_state",
+            "order_status", "order_purchase_timestamp", "order_approved_at",
+            "order_delivered_carrier_date", "order_delivered_customer_date",
+            "order_estimated_delivery_date", "n_items", "n_sellers",
+            "items_value", "freight_value", "payment_total", "n_payments",
+            "main_payment_type", "review_score", "gmv", "delivery_days",
+            "delay_days", "is_late", "is_delivered"
+        },
+        "customer_metrics": {
+            "customer_unique_id", "first_order_date", "last_order_date",
+            "order_count", "non_canceled_order_count",
+            "delivered_order_count", "lifetime_gmv", "aov",
+            "is_repeat", "is_repeat_non_canceled",
+            "days_to_second_order", "most_recent_state"
+        },
+        "category_metrics": {
+            "product_category_name", "items_sold", "sales",
+            "average_price", "freight_share", "average_review_score",
+            "late_delivery_rate", "number_of_sellers"
+        },
+        "monthly_kpis": {
+            "month", "orders", "low_volume", "delivered_orders",
+            "gmv", "aov", "new_customers",
+            "returning_customer_orders", "cancellation_rate",
+            "late_rate", "average_review_score",
+            "previous_month_gmv", "mom_gmv_growth_pct",
+            "is_partial_month"
+        }
+    }
+
+    question_lower = question.lower()
+
+    # Check explicit raw table references.
+    raw_match = re.search(
+        r"\braw_[a-zA-Z0-9_]+\b",
+        question_lower
+    )
+
+    if raw_match:
+        return (
+            "table",
+            raw_match.group(0)
+        )
+
+    # Check explicit table references.
+    table_patterns = [
+        r"\b(?:all|every)\s+rows?\s+from\s+(?:the\s+)?([a-z][a-z0-9_]*)\b",
+        r"\b(?:from|in)\s+(?:the\s+)?([a-z][a-z0-9_]*)\s+table\b",
+        r"\b(?:the\s+)?([a-z][a-z0-9_]*)\s+table\b",
+        r"\b(?:query|select|read|access|fetch)\s+(?:the\s+)?([a-z][a-z0-9_]*)\s+table\b"
+    ]
+
+    requested_table = None
+
+    for pattern in table_patterns:
+        match = re.search(pattern, question_lower)
+
+        if match:
+            requested_table = match.group(1)
+            break
+
+    if requested_table and requested_table not in approved_schema:
+        return (
+            "table",
+            requested_table
+        )
+
+    # Check explicit snake_case column references.
+    requested_columns = re.findall(
+        r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b",
+        question_lower
+    )
+
+    if requested_table:
+        allowed_columns = approved_schema[requested_table]
+
+        for column in requested_columns:
+            if column == requested_table:
+                continue
+
+            if column not in allowed_columns:
+                return (
+                    "column",
+                    column
+                )
+
+    # Check natural-language column requests.
+    natural_column_patterns = [
+        r"\b(?:show|display|get|find|calculate)\s+(?:me\s+)?the\s+customer\s+age\b",
+        r"\bcustomer\s+age\s+from\b",
+        r"\baverage\s+age\b",
+        r"\bage\s+of\s+(?:our\s+)?customers\b",
+        r"\bhow\s+old\s+are\s+(?:our\s+)?customers\b",
+        r"\bcustomer\s+ages\b"
+    ]
+
+    for pattern in natural_column_patterns:
+        if re.search(pattern, question_lower):
+            return (
+                "column",
+                "customer_age"
+            )
+
+    return None
+
+
 
 
 def generate_valid_sql(prompt):
@@ -180,6 +296,49 @@ def run_analyst(question):
         raise ValueError("Please enter a business question.")
 
     question = question.strip()
+    # 1. Reject explicitly requested unavailable schema references.
+    unavailable_reference = find_unavailable_schema_reference(question)
+
+    if unavailable_reference:
+        reference_type, reference_name = unavailable_reference
+
+        error_message = (
+            f"{reference_type.capitalize()} '{reference_name}' "
+            "is not available in the approved analytics schema. "
+            "Please ask a question using the documented tables and columns."
+        )
+
+        log_run(
+            question,
+            llm.MODEL_NAME,
+            None,
+            "REJECTED",
+            error_message,
+            None,
+            "REJECTED",
+            error_message,
+            0,
+            None,
+            None
+        )
+
+        return {
+            "question": question,
+            "status": "REJECTED",
+            "error": error_message,
+            "generated_sql": None,
+            "final_sql": None,
+            "validation_status": "REJECTED",
+            "validation_message": error_message,
+            "result": None,
+            "rows_returned": None,
+            "model": llm.MODEL_NAME,
+            "cache_hit": False,
+            "cache_seconds": 0,
+            "llm_seconds": 0,
+            "sql_seconds": None
+        }
+
 
     if not SERVING_DB.exists():
         raise FileNotFoundError(
@@ -211,7 +370,7 @@ Generate SQL to answer this question.
     used_model = llm.MODEL_NAME
     result = None
 
-    # 1. Check SQL cache and generate SQL if needed.
+    # 2. Check SQL cache and generate SQL if needed.
     try:
         cache_start = time.perf_counter()
 
@@ -311,7 +470,7 @@ Generate SQL to answer this question.
             "cache_hit": cache_hit
         }
 
-    # 2. Reject SQL that failed validation.
+    # 3. Reject SQL that failed validation.
     validation_status = "PASSED" if is_valid else "REJECTED"
 
     if not is_valid:
@@ -335,7 +494,7 @@ Generate SQL to answer this question.
             "cache_hit": cache_hit
         }
 
-    # 3. Enforce result limit and execute SQL.
+    # 4. Enforce result limit and execute SQL.
     try:
         final_sql = enforce_limit(generated_sql)
 
@@ -376,7 +535,7 @@ Generate SQL to answer this question.
                 time.perf_counter() - sql_start, 3
             )
 
-    # 4. Record the completed run.
+    # 5. Record the completed run.
     log_run(
         question, used_model, generated_sql,
         validation_status, validation_message,
@@ -434,7 +593,6 @@ def main():
     print("Rows returned:", response["rows_returned"])
     print("LLM time:", response["llm_seconds"])
     print("SQL time:", response["sql_seconds"])
-
 
 if __name__ == "__main__":
     main()

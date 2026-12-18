@@ -1,6 +1,6 @@
 import duckdb
 from pathlib import Path
-from sql_guardrails import validate_sql, enforce_limit
+from src.sql_guardrails import validate_sql, enforce_limit
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SERVING_DB = PROJECT_ROOT / "olist_serving.duckdb"

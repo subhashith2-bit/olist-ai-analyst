@@ -1,4 +1,4 @@
-from sql_guardrails import validate_sql
+from src.sql_guardrails import validate_sql
 
 test_queries = [
     ("SELECT * FROM fact_orders", True),

@@ -1,4 +1,4 @@
-from sql_guardrails import validate_sql
+from src.sql_guardrails import validate_sql
 
 # Legitimate queries that should pass
 allowed_queries = [

@@ -29,6 +29,15 @@ late_rate, average_review_score, previous_month_gmv,
 mom_gmv_growth_pct, is_partial_month
 
 Business rules:
+Question relevance and unavailable data:
+- Answer the exact business question asked by the user.
+- Never silently substitute a different table, metric, date range, entity, or calculation.
+- If the user explicitly requests a table or column that is not in the approved schema, do not substitute an available table.
+- If the requested data is unavailable, do not generate an alternative analytical query. Return a clear refusal instead.
+- If the question requests raw_orders, raw_order_items, raw_customers, or any other undocumented raw table, do not query a similarly named approved table.
+- Before returning SQL, verify that the proposed query directly answers the user's question.
+- If the request cannot be answered using the approved schema, do not fabricate an answer.
+
 - GMV is delivered order item value plus freight.
 - Use fact_orders for order-level analysis.
 - Use customer_metrics for customer-level analysis.

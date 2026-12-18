@@ -1,4 +1,4 @@
-from sql_guardrails import enforce_limit
+from src.sql_guardrails import enforce_limit
 
 tests = [
     "SELECT order_id FROM fact_orders",

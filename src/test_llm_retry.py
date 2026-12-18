@@ -1,6 +1,8 @@
 
-import llm
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+
+import pytest
+from src import llm
 
 
 class FakeAPIError(Exception):
@@ -13,72 +15,54 @@ class FakeResponse:
     text = "Simulated successful response"
 
 
-def test_retry_success():
+@pytest.fixture
+def fake_client():
+    client = Mock()
+    return client
 
-    responses = [
+
+def test_retry_success(fake_client):
+    fake_client.models.generate_content.side_effect = [
         FakeAPIError(503),
         FakeAPIError(503),
         FakeResponse()
     ]
 
-    with patch.object(llm, "APIError", FakeAPIError):
-        with patch.object(
-            llm.client.models,
-            "generate_content",
-            side_effect=responses
-        ) as mock_api:
-
+    with patch.object(llm, "get_client", return_value=fake_client):
+        with patch.object(llm, "APIError", FakeAPIError):
             with patch.object(llm.time, "sleep"):
-                with patch.object(llm.random, "uniform", return_value=0.1):
-
+                with patch.object(
+                    llm.random, "uniform", return_value=0.1
+                ):
                     result = llm.call_llm("Test prompt")
 
     assert result == "Simulated successful response"
-    assert mock_api.call_count == 3
-
-    print("PASS: Retried twice after 503 errors.")
-    print("PASS: Third attempt succeeded.")
-    print("Total API attempts:", mock_api.call_count)
+    assert fake_client.models.generate_content.call_count == 3
+    assert llm.LAST_USED_MODEL == llm.MODEL_NAME
 
 
-def test_no_retry_for_permanent_error():
+def test_no_retry_for_permanent_error(fake_client):
+    fake_client.models.generate_content.side_effect = FakeAPIError(401)
 
-    error = FakeAPIError(401)
-
-    with patch.object(llm, "APIError", FakeAPIError):
-        with patch.object(
-            llm.client.models,
-            "generate_content",
-            side_effect=error
-        ) as mock_api:
-
-            try:
+    with patch.object(llm, "get_client", return_value=fake_client):
+        with patch.object(llm, "APIError", FakeAPIError):
+            with pytest.raises(FakeAPIError):
                 llm.call_llm("Test prompt")
-            except FakeAPIError:
-                pass
 
-    assert mock_api.call_count == 1
-
-    print("PASS: Permanent error was not retried.")
-    print("Total API attempts:", mock_api.call_count)
+    assert fake_client.models.generate_content.call_count == 1
+    assert llm.LAST_USED_MODEL is None
 
 
-def test_fallback_activation():
-
-    responses = [
+def test_fallback_activation(fake_client):
+    fake_client.models.generate_content.side_effect = [
         FakeAPIError(503),
         FakeAPIError(503),
         FakeAPIError(503),
         FakeResponse()
     ]
 
-    with patch.object(llm, "APIError", FakeAPIError):
-        with patch.object(
-            llm.client.models,
-            "generate_content",
-            side_effect=responses
-        ) as mock_api:
-
+    with patch.object(llm, "get_client", return_value=fake_client):
+        with patch.object(llm, "APIError", FakeAPIError):
             with patch.object(llm.time, "sleep"):
                 with patch.object(
                     llm.random, "uniform", return_value=0.1
@@ -86,17 +70,14 @@ def test_fallback_activation():
                     result = llm.call_llm("Test fallback")
 
     assert result == "Simulated successful response"
-    assert mock_api.call_count == 4
+    assert fake_client.models.generate_content.call_count == 4
     assert llm.LAST_USED_MODEL == llm.FALLBACK_MODEL
 
-    print("PASS: Primary model failed 3 times.")
-    print("PASS: Fallback model was activated.")
-    print("PASS: Fallback response returned.")
-    print("Model recorded:", llm.LAST_USED_MODEL)
-    print("Total attempts:", mock_api.call_count)
+    calls = fake_client.models.generate_content.call_args_list
 
-
-if __name__ == "__main__":
-    test_retry_success()
-    test_no_retry_for_permanent_error()
-    test_fallback_activation()
+    assert [call.kwargs["model"] for call in calls] == [
+        llm.MODEL_NAME,
+        llm.MODEL_NAME,
+        llm.MODEL_NAME,
+        llm.FALLBACK_MODEL
+    ]

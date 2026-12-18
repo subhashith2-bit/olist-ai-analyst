@@ -1,18 +1,31 @@
 
-from llm import client
+from types import SimpleNamespace
+from unittest.mock import Mock
 
-FALLBACK_MODEL = "gemini-3.5-flash-lite"
+from src import llm
 
-try:
-    response = client.models.generate_content(
-        model=FALLBACK_MODEL,
-        contents="Reply with exactly: FALLBACK MODEL WORKS"
+
+def test_fallback_model_call(monkeypatch):
+    mock_api = Mock()
+
+    mock_api.return_value = SimpleNamespace(
+        text="FALLBACK MODEL WORKS"
     )
 
-    print("Fallback model:", FALLBACK_MODEL)
-    print("Response:", response.text)
-    print("FALLBACK TEST PASSED")
+    fake_client = SimpleNamespace(
+        models=SimpleNamespace(
+            generate_content=mock_api
+        )
+    )
 
-except Exception as e:
-    print("FALLBACK TEST FAILED")
-    print(type(e).__name__, str(e))
+    monkeypatch.setattr(
+        llm,
+        "get_client",
+        lambda: fake_client
+    )
+
+    result = llm.call_fallback("Reply with exactly: OK")
+
+    assert result == "FALLBACK MODEL WORKS"
+    assert llm.LAST_USED_MODEL == llm.FALLBACK_MODEL
+    mock_api.assert_called_once()
