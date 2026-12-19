@@ -1,6 +1,10 @@
 # Olist AI Analyst Copilot
 
-An AI-assisted business analytics project built using Python, DuckDB, SQL, and Gemini to transform raw e-commerce data into reliable business insights, support analytical question answering, and generate automated business reports.
+An AI-powered business analytics application built using Python, DuckDB, SQL, Streamlit, and Gemini. It transforms raw e-commerce data into reliable business insights, supports natural-language analytical questions, and generates automated business reports.
+
+**Live Application:** [Olist AI Analyst Copilot](https://olist-ai-analyst-thgtuq7zs3qzjbhjdhb4ap.streamlit.app/)
+
+**GitHub Repository:** [subhashith2-bit/olist-ai-analyst](https://github.com/subhashith2-bit/olist-ai-analyst)
 
 The project combines data engineering, data quality, business intelligence, statistical analysis, controlled LLM integration, and workflow automation in a practical analytics workflow.
 
@@ -10,7 +14,7 @@ The project combines data engineering, data quality, business intelligence, stat
 
 The **Olist AI Analyst Copilot** is an end-to-end analytics project built using the Brazilian Olist e-commerce dataset.
 
-The goal is to simulate how a data analyst works with business data: ingesting raw datasets, cleaning and validating them, building analytical tables, investigating business performance, and communicating findings through reports.
+The goal is to simulate how a data analyst works with business data: ingesting raw datasets, cleaning and validating them, building analytical tables, investigating business performance, and communicating findings through interactive dashboards and automated reports.
 
 The project also explores how Large Language Models (LLMs) can assist with analytical questions while keeping SQL execution and numerical calculations controlled and verifiable.
 
@@ -21,12 +25,18 @@ The project also explores how Large Language Models (LLMs) can assist with analy
 - Data quality checks and validation.
 - Business-focused analytical tables and KPIs.
 - SQL-based business analysis.
-- Text-to-SQL functionality with query guardrails.
+- Natural-language-to-SQL functionality.
+- SQL query validation and execution guardrails.
 - Evaluation benchmark for analytical question answering.
-- Statistical anomaly detection.
+- Statistical anomaly detection using robust statistical methods.
 - AI-assisted business report generation.
+- Interactive Streamlit application for analytical question answering.
+- Dynamic chart selection based on query results.
+- Tabular and graphical result views.
+- SQL transparency through expandable query displays.
+- Refusal handling for unsupported requests.
 - Automated monthly reporting using GitHub Actions.
-- Streamlit dashboard development planned as a future project component.
+- Deterministic fallback reporting when Gemini is unavailable.
 
 ### Technology Stack
 
@@ -38,19 +48,19 @@ The project also explores how Large Language Models (LLMs) can assist with analy
 | Querying | SQL |
 | SQL Guardrails | SQLGlot |
 | Business Intelligence | Power BI |
-| Dashboard Development | Streamlit (in progress) |
+| Application Interface | Streamlit |
 | LLM Integration | Gemini API |
 | Testing | Pytest |
-| Automation | GitHub Actions |
 | Version Control | Git, GitHub |
+| Automation | GitHub Actions |
 
 ### Two Main Capabilities
 
 **1. AI Analyst Copilot**
 
-The analytical question-answering layer explores how natural-language business questions can be translated into SQL, executed against analytical data, and checked before presenting results.
+The analytical question-answering layer translates natural-language business questions into SQL, executes queries against approved analytical data, and presents the results through an interactive Streamlit interface.
 
-Its focus is controlled SQL execution, query guardrails, and evaluation of analytical correctness.
+Its focus is controlled SQL execution, query guardrails, analytical correctness, and transparent result presentation.
 
 **2. Automated Business Reporting**
 
@@ -89,6 +99,7 @@ The project explores questions such as:
 - How does monthly GMV change over time?
 - What percentage of delivered orders arrive late?
 - Which months show unusual business performance?
+- Which three months generated the highest delivered GMV?
 
 The objective is to turn these questions into reliable, reproducible analytical results.
 
@@ -130,19 +141,17 @@ The project works with nine CSV datasets:
 
 Source: Olist Brazilian E-Commerce Public Dataset (Kaggle).
 
-The original Olist dataset is distributed under the
-**CC BY-NC-SA 4.0** license.
+The original Olist dataset is distributed under the **CC BY-NC-SA 4.0** license.
 
-Dataset attribution and license terms should be respected
-when using or redistributing the data and derived materials.
+Dataset attribution and license terms should be respected when using or redistributing the data and derived materials.
 
-Raw dataset files and local DuckDB databases are excluded
-from the Git repository.
+Raw dataset files and local DuckDB databases are excluded from the Git repository.
+
 ---
 
-## 4. Architecture
+## 4. System Architecture
 
-The project follows a modular architecture that separates data ingestion, cleaning, analytics, validation, and reporting.
+The project follows a modular architecture that separates data ingestion, cleaning, analytics, validation, application delivery, and reporting.
 
 ### Data Pipeline
 
@@ -150,59 +159,75 @@ The project follows a modular architecture that separates data ingestion, cleani
                  Olist CSV Dataset
                          |
                          v
-                   Load Raw Data
+                    Load Raw Data
                          |
                          v
                   Raw DuckDB Tables
                          |
                          v
-                    Data Cleaning
+                     Data Cleaning
                          |
                          v
-                 Clean DuckDB Tables
+                  Clean DuckDB Tables
                          |
                          v
-               Analytics Engineering
+                Analytics Engineering
                          |
                          v
-                Data Quality Checks
+                 Data Quality Checks
                          |
                          v
-                 Serving Database
+                  Serving Database
                          |
-              +----------+----------+
-              |                     |
-              v                     v
-        AI Analyst Layer      Business Reporting
-              |                     |
-              v                     v
-        Text-to-SQL              KPI Analysis
-        Query Guardrails         Anomaly Detection
-        SQL Execution            Category/State Analysis
-        Result Validation        Gemini Narrative
-              |                     |
-              v                     v
-        Analytical Answers    Markdown / JSON Reports
-                                    ^
-                                    |
-                             GitHub Actions
-                             Monthly Workflow
-                                    |
-                                    v
-                            Report Artifacts
+              +----------+-----------+
+              |                      |
+              v                      v
+       AI Analyst Layer       Business Reporting
+              |                      |
+              v                      v
+        Natural Language       KPI Analysis
+        Question Answering     Anomaly Detection
+              |                Category/State Analysis
+              v                Gemini Narrative
+        SQL Generation                |
+              |                       v
+              v                Markdown / JSON
+        SQL Guardrails               Reports
+              |                       ^
+              v                       |
+        Read-only Execution     GitHub Actions
+              |                Monthly Workflow
+              v
+        Result Validation
+              |
+              v
+        Streamlit Interface
+              |
+       +------+------+
+       |             |
+       v             v
+    Charts         Data Tables
+       |
+       v
+   Business Insights
 ```
 
 ### Main Pipeline Components
 
 | Component | Responsibility |
 |---|---|
-| `src/load_raw.py` | Loads the raw CSV datasets into DuckDB. |
+| `src/load_raw.py` | Loads raw CSV datasets into DuckDB. |
 | `src/clean.py` | Applies cleaning and standardization rules. |
 | `src/build_analytics.py` | Builds analytical tables and business metrics. |
 | `src/checks.py` | Runs data quality checks. |
 | `src/export_serving_db.py` | Exports analytical tables into the serving database. |
 | `src/run_pipeline.py` | Executes the complete data pipeline. |
 | `src/llm.py` | Handles optional Gemini client initialization and LLM calls. |
+| `src/ask_analyst.py` | Handles analytical question answering. |
+| `src/query_executor.py` | Executes validated analytical SQL queries. |
+| `src/sql_guardrails.py` | Validates SQL queries against execution rules. |
+| `app/streamlit_app.py` | Provides the interactive Streamlit application. |
+| `app/ui_helpers.py` | Contains interface helpers, result formatting, and chart-selection logic. |
 | `report/` | Contains automated business reporting components. |
 
 ### Analytical Data Model
@@ -222,7 +247,93 @@ These tables provide a structured foundation for business analysis and reporting
 
 ---
 
-## 5. Results and Key Findings
+## 5. Streamlit Application
+
+**Live Application:** https://olist-ai-analyst-thgtuq7zs3qzjbhjdhb4ap.streamlit.app/
+
+The Streamlit application provides an interactive interface for asking business questions and exploring analytical results without manually writing SQL.
+
+### Application Features
+
+**1. Natural-Language Question Answering**
+
+Users can ask questions about orders, delivered GMV, categories, customers, and delivery performance using natural language.
+
+**2. Dynamic Visualizations**
+
+The application selects an appropriate visualization based on the returned data.
+
+- Line charts for time-series trends, such as monthly delivered GMV.
+- Horizontal bar charts for ranked results, such as the three months with the highest delivered GMV.
+- Data tables for inspecting exact numerical results.
+
+**3. Chart and Data Views**
+
+Users can switch between graphical visualizations and tabular results.
+
+This provides both a high-level overview and access to the underlying values.
+
+**4. SQL Transparency**
+
+The generated SQL query is available through an expandable section titled "SQL behind this answer".
+
+This allows users to inspect the query used to produce the result.
+
+**5. SQL Guardrails**
+
+Before execution, queries are checked against defined restrictions.
+
+The application uses read-only database access and restricts queries to approved analytical tables and permitted SQL operations.
+
+**6. Refusal Handling**
+
+Unsupported requests and attempts to access unavailable or restricted information receive a controlled refusal message instead of being presented as successful analytical results.
+
+**7. Result Formatting**
+
+The interface presents analytical outputs using business-friendly headings, formatted Brazilian-real currency values, and appropriate chart labels.
+
+### Example Analytical Questions
+
+```text
+Show delivered GMV by month
+
+Which three months had the highest delivered GMV?
+
+What is the total number of delivered orders?
+
+Which product categories generate the highest GMV?
+
+Show the customer repeat purchase rate.
+```
+
+### Example: Top Three Months by Delivered GMV
+
+The application returns the following ranked results:
+
+| Month | Delivered GMV |
+|---|---:|
+| November 2017 | R$ 1,153,364.20 |
+| April 2018 | R$ 1,132,878.93 |
+| May 2018 | R$ 1,128,774.52 |
+
+The application displays this ranked result using a horizontal bar chart while retaining the underlying result values in the Data view.
+
+### Application Validation
+
+The following application behaviours have been verified locally:
+
+- Normal business questions return analytical results.
+- Monthly GMV trends display as line charts.
+- Top-three GMV results display as horizontal bar charts.
+- Chart and Data views work correctly.
+- Generated SQL is displayed correctly.
+- Unsupported requests produce refusal messages.
+- Sensitive information and unnecessary backend diagnostics are not exposed in the user interface.
+
+---
+
+## 6. Results and Key Findings
 
 The project has produced the following validated analytical results.
 
@@ -280,19 +391,30 @@ A benchmark was created to evaluate analytical question answering.
 | Development questions | 12 |
 | Holdout questions | 12 |
 | SQL reference questions | 17 |
-| Strict exact-result accuracy | 29.41% |
+| Original strict exact-result accuracy | 29.41% |
 | Corrected order-aware semantic accuracy | 88.24% |
 
-The evaluation highlights why SQL result validation must consider more than whether a query executes successfully.
+The corrected scoring approach evaluates returned values while allowing additional values where appropriate and checking order when the question requires it.
 
-In particular, result ordering and ranking logic can affect whether an analytical answer is correct.
+The strict and corrected scores represent different evaluation criteria and should not be interpreted as interchangeable metrics.
 
-The strict exact-result and corrected order-aware semantic scores represent different evaluation criteria and should not be interpreted as interchangeable metrics.
+The benchmark highlights why SQL result validation must consider more than whether a query executes successfully. Ranking, ordering, and semantic correctness can all affect the reliability of an analytical answer.
 
 ### Automated Business Reporting
 
-The project includes an automated reporting pipeline that detects unusual monthly GMV performance and generates a business-friendly report.
+The project includes an automated reporting pipeline that detects unusual monthly GMV performance and generates business-friendly reports.
+
 The monthly report includes:
+
+- Monthly KPI scorecards.
+- Month-over-month and year-over-year comparisons.
+- Trailing three-month averages.
+- Delivered GMV decomposition into order-volume and AOV effects.
+- Top category and state contributors to GMV changes.
+- Low-volume and partial-month warnings.
+- Statistical anomaly detection with historical baseline metadata.
+
+### Anomaly Detection Methodology
 
 The anomaly detection system uses:
 
@@ -301,17 +423,8 @@ The anomaly detection system uses:
 - An anomaly threshold of 3.5.
 - Exclusion of partial and low-volume months from baseline selection.
 - A minimum of six eligible historical observations.
-- Monthly KPI scorecard covering orders, delivered GMV, AOV,
-  customer activity, cancellation rate, late delivery rate,
-  and review score.
-- Month-over-month and year-over-year comparisons.
-- Trailing three-month averages using eligible historical months.
-- Delivered GMV decomposition into order-volume and AOV effects.
-- Top category and state contributors to GMV changes.
-- Low-volume and partial-month warnings.
-- Statistical anomaly detection with historical baseline metadata.
 
-#### Example Finding: November 2017
+### Example Finding: November 2017
 
 The historical analysis identified November 2017 as an unusual GMV month.
 
@@ -325,7 +438,7 @@ The reporting system also identifies category-level and state-level contribution
 
 For example, São Paulo (SP) was the largest state-level contributor in the generated report, accounting for 37.56% of the GMV change.
 
-Gemini is used to generate the business narrative from verified analytical facts. The generated narrative is checked for unsupported numerical claims, with a deterministic fallback available if the LLM fails.
+Gemini generates the business narrative from verified analytical facts. The generated narrative is checked for unsupported numerical claims, with a deterministic fallback available if the LLM fails.
 
 ### Reporting Reliability and Validation
 
@@ -335,7 +448,7 @@ The reporting pipeline was validated locally and through GitHub Actions.
 - **Gemini failure:** Automatically switches to a deterministic Python template.
 - **Numerical verification:** Checks generated narratives for unsupported numerical claims.
 - **Retry and fallback:** Invalid generated narratives can be retried before using the deterministic fallback.
-- **Automated testing:** All 18 tests in the current local test suite passed.
+- **Automated testing:** The latest local test run completed with 103 passing tests.
 - **Cloud execution:** The reporting workflow was successfully executed manually through GitHub Actions.
 - **Failure scenario:** The Gemini failure scenario was tested, and the workflow completed successfully using the deterministic fallback.
 
@@ -343,7 +456,7 @@ The scheduled workflow is configured, but its first scheduled execution has not 
 
 ---
 
-## 6. How to Run
+## 7. How to Run
 
 ### Prerequisites
 
@@ -410,7 +523,17 @@ This executes:
 4. Data quality validation.
 5. Serving database export.
 
-### 6. Generate the Monthly KPI Report
+### 6. Run the Streamlit Application
+
+From the project root:
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Open the local URL displayed in your terminal to access the application.
+
+### 7. Generate the Monthly KPI Report
 
 Configure the optional Gemini API key in your local environment.
 
@@ -444,11 +567,15 @@ Generated reports:
 - [November 2017 — Anomaly detected](reports/samples/november_2017.md)
 - [September 2018 — Low-volume month](reports/samples/september_2018.md)
 
-### 7. Run Automated Tests
+### 8. Run Automated Tests
 
 ```bash
 python -m pytest tests/ -v
 ```
+
+The latest recorded local test run completed with:
+
+**103 passed.**
 
 ### Automated Monthly Execution
 
@@ -477,7 +604,7 @@ Generated reports are uploaded as workflow artifacts with a configured retention
 
 ---
 
-## 7. Data Quality Approach
+## 8. Data Quality Approach
 
 Data quality is treated as an important part of the analytics process rather than an optional final step.
 
@@ -518,7 +645,36 @@ The pipeline reports warnings and failures separately so that potential data iss
 
 ---
 
-## 8. Limitations
+## 9. SQL Security and Execution Guardrails
+
+The AI Analyst Copilot uses a controlled SQL execution workflow to reduce the risks associated with LLM-generated SQL.
+
+### Key Controls
+
+- Only a single permitted SELECT statement is accepted.
+- Queries are restricted to approved analytical tables.
+- Destructive SQL operations are rejected.
+- Unsupported SQL operations and potentially unsafe functions are restricted.
+- Unrestricted external file access is disabled.
+- Read-only database execution is used.
+- Query execution has a row limit.
+- Query execution has a timeout.
+- SQL validation is performed before execution.
+
+The approved analytical tables include:
+
+- `monthly_kpis`
+- `category_metrics`
+- `customer_metrics`
+- `fact_orders`
+
+The application also handles unsupported requests through a controlled refusal mechanism instead of executing unsafe or inappropriate SQL.
+
+These controls reduce specific SQL execution risks but do not guarantee that every generated query is analytically correct.
+
+---
+
+## 10. Limitations
 
 The project has several limitations that should be considered when interpreting its outputs.
 
@@ -552,7 +708,7 @@ The project has several limitations that should be considered when interpreting 
 
 ---
 
-## 9. Roadmap
+## 11. Future Roadmap
 
 Potential improvements for future development include:
 
@@ -563,18 +719,20 @@ Potential improvements for future development include:
 - Add additional anomaly detection for late delivery, cancellations, and other KPIs.
 - Improve report presentation with charts and visual summaries.
 - Add more business-focused explanations and recommendations.
-- Develop the Streamlit dashboard and integrate the analytical workflow.
+- Expand application usability and analytical question coverage.
 - Improve automated testing and integration coverage.
 - Explore additional analytical use cases.
 
 ---
 
-## Author
+## 12. Author
 
 **Subhashith N.**
 
 GitHub: https://github.com/subhashith2-bit
 
+**Live Application:** https://olist-ai-analyst-thgtuq7zs3qzjbhjdhb4ap.streamlit.app/
+
 ---
 
-*This project is developed as a practical portfolio project to demonstrate skills in data analytics, SQL, Python, data quality, analytics engineering, AI-assisted analysis, and workflow automation.*
+*This project is developed as a practical portfolio project to demonstrate skills in data analytics, SQL, Python, data engineering, data quality, analytics engineering, AI-assisted analysis, application development, and workflow automation.*

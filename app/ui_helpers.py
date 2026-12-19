@@ -193,10 +193,16 @@ def pick_chart(df: Optional[pd.DataFrame]) -> Optional[dict]:
         return None
     y = candidates[0]
 
+    # Small ranked results should use bars, even when x is a date.
+    if len(df) <= 10 and df[y].is_monotonic_decreasing:
+        return {"kind": "bar", "x": x, "y": y}
+
     if _looks_like_time(df[x], x):
         return {"kind": "line", "x": x, "y": y}
+
     if len(df) <= 25:
         return {"kind": "bar", "x": x, "y": y}
+
     return None
 
 
