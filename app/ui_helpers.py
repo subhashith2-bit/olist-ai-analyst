@@ -387,3 +387,43 @@ def report_kpi_rows(snapshot: Optional[dict]) -> list:
          "value": "N/A" if review is None else f"{review:.2f} / 5",
          "delta": pts("average_review_score"), "delta_color": "normal"},
     ]
+
+_REFUSAL_LITERAL = re.compile(
+    r"select\s+'((?:error|cannot|can't|unable|sorry|outside|not available)[^']*)'",
+    re.IGNORECASE,
+)
+
+
+def refusal_message(sql, df):
+    """Detect model-generated refusal SQL that appears as an empty result."""
+    if not sql or df is None:
+        return None
+
+    match = _REFUSAL_LITERAL.search(sql)
+
+    if not match:
+        return None
+
+    is_empty = len(df) == 0
+
+    is_message_row = (
+        df.shape == (1, 1)
+        and any(
+            word in _norm(df.columns[0])
+            for word in ("error", "message")
+        )
+    )
+
+    if not (is_empty or is_message_row):
+        return None
+
+    message = match.group(1).strip()
+
+    message = re.sub(
+        r"^(error|sorry)\s*:\s*",
+        "",
+        message,
+        flags=re.IGNORECASE,
+    )
+
+    return message or None

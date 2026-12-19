@@ -560,6 +560,22 @@ def render_answer(answer):
         return
 
     df = answer["df"]
+
+    refusal = h.refusal_message(answer.get("sql", ""), df)
+
+    if refusal:
+        st.info(
+            "**The assistant could not answer this from the approved data**\n\n"
+            f"{refusal}\n\n"
+            "Try asking about orders, delivered GMV, categories, "
+            "customers or delivery performance."
+        )
+
+        with st.expander("SQL the assistant wrote"):
+            st.code(answer.get("sql", ""), language="sql")
+
+        return
+
     st.markdown(f"### {h.make_headline(df)}")
     if answer["rows"] >= h.ROW_CAP:
         st.caption(f"Showing the first {h.ROW_CAP} rows. Ask a narrower question to see the rest.")
